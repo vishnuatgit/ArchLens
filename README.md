@@ -5,6 +5,7 @@
 A FastAPI web app, REST API and CLI. It reads a repository's metadata and dependency files through the GitHub REST API (it never clones code), scores it across seven dimensions, explains every point, and stores every new analysis in SQLite so reports can be revisited, compared and shared.
 
 [![CI](https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml/badge.svg)](https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/archlens-cli)](https://pypi.org/project/archlens-cli/)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vishnuatgit/ArchLens/badge)](https://scorecard.dev/viewer/?uri=github.com/vishnuatgit/ArchLens)
@@ -94,7 +95,7 @@ These are popular projects and heuristic checks on metadata, so read it as a sna
 
 ## Install the command line tool
 
-Available after the first release (see [docs/releasing.md](docs/releasing.md)); until then use `pip install -e .` from a clone, below.
+On PyPI as [`archlens-cli`](https://pypi.org/project/archlens-cli/), published from this repository's release workflow with signed provenance.
 
 ```bash
 pipx install archlens-cli          # or: pip install archlens-cli
