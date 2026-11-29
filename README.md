@@ -80,6 +80,17 @@ flowchart TD
 | Quality | pytest (GitHub mocked, no network), Ruff, Black, GitHub Actions |
 | Deployment | Multi-stage Docker image running as a non-root user, Render Blueprint |
 
+## Install the command line tool
+
+Available after the first release (see [docs/releasing.md](docs/releasing.md)); until then use `pip install -e .` from a clone, below.
+
+```bash
+pipx install archlens-cli          # or: pip install archlens-cli
+archlens analyze pallets/flask
+```
+
+The PyPI package is called `archlens-cli` (the name `archlens` belongs to another project); the command is `archlens`. It contains only the command line tool. Set `GITHUB_TOKEN` to avoid GitHub's low unauthenticated rate limit. The CLI keeps its reports in a SQLite file, `ArchLens.db` in the current folder (or the database in `DATABASE_URL`), and creates the tables on first use. The web app and REST API are run from a clone or the Docker image, with `pip install "archlens-cli[server]"` or `requirements.txt` for their dependencies.
+
 ## Run locally
 
 Requires Python 3.11 or newer.
@@ -170,7 +181,7 @@ jobs:
   archlens:
     runs-on: ubuntu-latest
     steps:
-      - uses: vishnuatgit/ArchLens@main
+      - uses: vishnuatgit/ArchLens@v1
         id: health
         with:
           min-score: 60        # optional: fail the job below this score
@@ -186,6 +197,8 @@ jobs:
 | `comment` | `false` | on `pull_request` events, post or update a single ArchLens comment (score, grade, top fixes, dependency summary) |
 | `github-token` | `github.token` | token used to read repository metadata |
 | `python-version` | `3.11` | Python used to run ArchLens |
+
+Versions: `@v1` is a moving tag that always points at the newest 1.x release (the release workflow moves it); pin an exact tag such as `@v1.1.0`, or a commit SHA, if you want fixed behaviour. Marketplace listing: see [docs/releasing.md](docs/releasing.md).
 
 Outputs: `score`, `grade`, and `vulnerabilities` (known vulnerabilities in pinned dependencies; empty when they could not be checked). Notes: use an Ubuntu runner; pull requests from forks get a read-only token, so the comment is skipped with a warning and the rest still works; the score describes the repository's metadata, not the pull request's diff. This repository runs the action on itself weekly and on demand (`.github/workflows/archlens-health.yml`). Details in [docs/walkthroughs/02-github-action.md](docs/walkthroughs/02-github-action.md).
 
