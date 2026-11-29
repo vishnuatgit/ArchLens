@@ -7,6 +7,7 @@ A FastAPI web app, REST API and CLI. It reads a repository's metadata and depend
 [![CI](https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml/badge.svg)](https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vishnuatgit/ArchLens/badge)](https://scorecard.dev/viewer/?uri=github.com/vishnuatgit/ArchLens)
 
 **Live demo:** [archlens-xhxr.onrender.com](https://archlens-xhxr.onrender.com) (free hosting: the first visit can take about a minute to wake it up) · REST API docs at `/docs` · [How it works](#how-it-works) · [Process flows](docs/process-flows.md)
 
@@ -420,6 +421,10 @@ ArchLens/
 - **Single instance.** The rate limiter lives in memory and resets on restart.
 - **Renames are learned.** An old repository name finds the new name's reports only after it has been analyzed once under the old name.
 - **Ephemeral demo storage.** On the free host, reports other than the bundled examples (and the badges that point at them) disappear when the service restarts, until someone analyzes the repository again.
+
+## Security
+
+Releases are built from SHA-pinned GitHub Actions with provenance attestations, and CodeQL, dependency review and OpenSSF Scorecard run on the repository. Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## Author
 
