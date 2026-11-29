@@ -50,7 +50,7 @@ runs:
   using: composite
   steps:
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ inputs.python-version }}
 
@@ -113,7 +113,7 @@ runs:
       if: inputs.comment == 'true' && github.event_name == 'pull_request'
       # Pull requests from forks get a read-only token and cannot comment: warn, do not fail
       continue-on-error: true
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       env:
         COMMENT_FILE: ${{ runner.temp }}/archlens/comment.md
       with:
