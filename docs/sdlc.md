@@ -26,17 +26,20 @@ ArchLens scores a public GitHub repository's engineering health out of 100 and l
 
 ## 4. Testing
 
-`python -m pytest --collect-only -q` in the repo's `.venv` collected 332 tests. CI runs them ([ci.yml](../.github/workflows/ci.yml)).
+`python -m pytest --collect-only -q` in the repo's `.venv` collected 346 tests (29 Nov 2026). CI runs them ([ci.yml](../.github/workflows/ci.yml)).
 
 | Level | What it covers | Where | Count |
 | :--- | :--- | :--- | --: |
-| Unit | Scorer, scoring guide, evidence, dependency parsers, GitHub client, rate limiter, CLI, badge, export, `action.yml`, migrations | [tests/unit](../tests/unit) (16 files) | 180 |
-| Integration | Every page and API route, user flows, progress stream, with GitHub mocked | [tests/integration](../tests/integration) (7 files) | 152 |
-| of which DB portability and end-to-end | Database portability (12), dependency end-to-end through the API (7) | `test_database_portability.py`, `test_dependencies_e2e.py` | 19, counted in the 150 |
+| Unit | Scorer, scoring guide, evidence, dependency parsers, GitHub client, rate limiter, CLI, badge, export, `action.yml`, migrations | [tests/unit](../tests/unit) (17 files) | 184 |
+| Integration | Every page and API route, user flows, progress stream, with GitHub mocked | [tests/integration](../tests/integration) (8 files) | 162 |
+| of which DB portability and end-to-end | Database portability (12), dependency end-to-end through the API (7) | `test_database_portability.py`, `test_dependencies_e2e.py` | 19, counted in the 162 |
+| of which the scoring evaluation | 13 recorded repositories replayed offline; fails if any toy repository outranks a mature one or the margin drops below 10 points ([evals](../evals)) | `test_scoring_eval.py` | 4, counted in the 184 |
+| of which security headers | CSP, nosniff, Referrer-Policy and HSTS on pages, API, static and error responses | `test_security_headers.py` | 10, counted in the 162 |
 | PostgreSQL run | Same suite on PostgreSQL 16, plus migrations up, down, up | `test-postgres` job in CI | CI only |
 | Coverage | `pytest --cov=app`, printed per run; no minimum is set | `test` job (Python 3.11 and 3.12) | CI only |
 | Lint | Ruff and Black checks | `lint` job | CI only |
 | Container smoke test | Builds the image, calls `/health`, checks the home page for "Example report" | `docker` job | CI only |
+| Dependency audit | `pip-audit -r requirements.txt` | `audit` job | CI only |
 | Load test | Locust over stored-report pages, run by hand, results in the README | [tests/load](../tests/load) | not in CI |
 
 Not tested: there is no user acceptance testing (UAT), and no browser-driven tests. A search for Playwright, Selenium and Cypress found nothing. Front-end behaviour (live progress, themes, layout) is not covered by an automated test.
@@ -62,8 +65,8 @@ flowchart LR
 
 - **Health.** `GET /health` and `GET /api/v1/health`; the Dockerfile `HEALTHCHECK` and Render both use `/health`. No other monitoring or alerting is configured in the repo.
 - **Scheduled work.** [archlens-health.yml](../.github/workflows/archlens-health.yml) runs ArchLens on itself on Mondays at 06:00 UTC and on demand.
-- **Dependencies.** Runtime and dev packages are pinned to exact versions. Updating them is manual: no Dependabot or Renovate config exists.
-- **Security.** [SECURITY.md](../SECURITY.md) asks for private email reports and promises acknowledgement within 48 hours. The README states the rate limiter's known weakness (it trusts the first `X-Forwarded-For` address).
+- **Dependencies.** Runtime and dev packages are pinned to exact versions. Dependabot proposes updates weekly for pip and GitHub Actions ([dependabot.yml](../.github/dependabot.yml)); each one goes through CI as a pull request.
+- **Security.** [SECURITY.md](../SECURITY.md) asks for private reports and promises acknowledgement within 48 hours; GitHub's private vulnerability reporting is on. Every response carries security headers (a CSP with no inline script, `frame-ancestors 'none'`, nosniff, Referrer-Policy, HSTS over HTTPS), and CI runs `pip-audit` with read-only permissions. The README states the rate limiter's known weakness (it trusts the first `X-Forwarded-For` address).
 - **Versioning.** [CHANGELOG.md](../CHANGELOG.md) has `[1.0.0] - 2026-07-25` and a large `[Unreleased]` section. [pyproject.toml](../pyproject.toml) still says 1.0.0.
 - **Roadmap.** [roadmap.md](roadmap.md) records the three built features and the deferred ideas.
 
@@ -74,5 +77,5 @@ flowchart LR
 - **No staging environment.** Merges to `main` deploy to the only environment. Next step: add a second Render service or preview deploys for pull requests.
 - **Single author, no peer review.** The repository does not record a review by another person. Next step: ask a reviewer for a pass on the next pull request.
 - **Early work on `main` directly.** Branch protection is not visible in the repo. Next step: require pull requests and passing checks on `main`.
-- **No coverage threshold and no automated dependency updates.** Next step: set `--cov-fail-under` and enable Dependabot.
+- **No coverage threshold.** Next step: set `--cov-fail-under`.
 - **Demo data is ephemeral.** Next step: point `DATABASE_URL` at a managed database if history should persist.
