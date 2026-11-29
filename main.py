@@ -13,6 +13,7 @@ from app.config import settings
 from app.dependencies import get_analysis_service
 from app.exceptions import ArchLensError
 from app.middleware.logging_middleware import LoggingMiddleware
+from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.repositories.db import SessionLocal
 from app.routers import api, badge, web
 from app.services.seed_service import seed_examples_on_startup
@@ -67,6 +68,8 @@ app = FastAPI(
 
 # Register custom logging and timing middleware
 app.add_middleware(LoggingMiddleware)
+# Added last, so it is outermost and also covers responses made by the other middleware
+app.add_middleware(SecurityHeadersMiddleware)
 
 # Mount static files directory
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

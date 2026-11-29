@@ -19,19 +19,7 @@
 
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
 
-    <script>
-        // Apply the theme before the page paints: the saved choice, else the system setting.
-        // Storage can be unavailable (privacy modes, blocked cookies), so it is guarded.
-        (function () {
-            var root = document.documentElement, theme = null;
-            root.classList.add('js');
-            try { theme = localStorage.getItem('theme'); } catch (e) {}
-            if (theme !== 'light' && theme !== 'dark') {
-                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-            }
-            root.setAttribute('data-theme', theme);
-        })();
-    </script>
+    <script src="/static/js/theme.js?v={{ asset_version }}"></script>
 
     <!-- Plus Jakarta Sans for headings, Inter for text, JetBrains Mono for repository names and data -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
