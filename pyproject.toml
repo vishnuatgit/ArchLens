@@ -1,34 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "archlens"
-version = "1.0.0"
-description = "Engineering health scores for public GitHub repositories: web app, REST API and CLI."
+name = "archlens-cli"
+version = "1.1.0"
+description = "Engineering health scores (0-100) for public GitHub repositories, with a dependency check against OSV.dev. Command line tool."
+readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Vishnu" }
 ]
+keywords = ["github", "repository", "health", "score", "osv", "dependencies", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+]
+# What the `archlens` command needs. The web app and REST API need the `server` extra too.
 dependencies = [
-    "fastapi>=0.118.0",
-    "uvicorn>=0.30.1",
-    "pydantic>=2.7.4",
     "pydantic-settings>=2.3.3",
     "sqlalchemy>=2.0.31",
-    "jinja2>=3.1.4",
     "httpx>=0.27.0",
-    "python-dotenv>=1.0.1",
-    "python-multipart>=0.0.9",
-    "alembic>=1.20.1",
     "typer>=0.12.3",
     "rich>=13.7.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/vishnuatgit/ArchLens"
+Source = "https://github.com/vishnuatgit/ArchLens"
+Issues = "https://github.com/vishnuatgit/ArchLens/issues"
+Changelog = "https://github.com/vishnuatgit/ArchLens/blob/main/CHANGELOG.md"
 
 [project.scripts]
 archlens = "app.cli:app"
 
 [tool.setuptools]
-packages = ["app"]
+# Only the packages the command line needs. The web app (routers, templates, static files,
+# migrations, seed data) is run from a checkout or the Docker image, not from the wheel;
+# setup.py also drops the few web-only modules that sit inside these packages.
+packages = ["app", "app.models", "app.repositories", "app.services"]
 
 [project.optional-dependencies]
+# Web app and REST API (run from a checkout: `uvicorn main:app`)
+server = [
+    "fastapi>=0.118.0",
+    "uvicorn>=0.30.1",
+    "jinja2>=3.1.4",
+    "python-multipart>=0.0.9",
+    "alembic>=1.20.1",
+]
 dev = [
     "pytest>=8.2.2",
     "pytest-asyncio>=1.5.0",

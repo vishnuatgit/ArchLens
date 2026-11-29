@@ -66,6 +66,17 @@ flowchart TD
 
 `AnalysisService.run()` reports each step to a progress callback; `POST /api/v1/analyze/stream` forwards those events to the browser as newline-delimited JSON. Every user and system flow, with diagrams, files, functions and error paths, is described in **[docs/process-flows.md](docs/process-flows.md)**.
 
+## Scan of 500 Python repositories
+
+On 2026-11-29 ArchLens analysed the 500 most-starred public Python repositories (non-fork, not archived) with the `library` profile: 500 analysed, 0 failed, in 26 minutes with an authenticated token.
+
+- Median score 68 (quartiles 56 and 77; range 21 to 90); 20 repositories earned an A.
+- Most passed: a README (100%), project configuration (98%), a license (93%). Least: type checker config (6%), an environment template (11%) and a source folder (19%).
+- Of the 151 repositories whose pinned dependencies could be checked against OSV.dev, 68 (45%) had at least one known advisory, 4,748 in total.
+- Stars and score are only weakly related (Spearman +0.08).
+
+These are popular projects and heuristic checks on metadata, so read it as a snapshot, not a ranking. Method, limitations, scripts and the CSV data: [docs/scan-2026-11/README.md](docs/scan-2026-11/README.md).
+
 ## Tech stack
 
 | Layer | Choice |
@@ -79,6 +90,17 @@ flowchart TD
 | Front end | Plain CSS, inline SVG charts and one vanilla JavaScript file, no build step |
 | Quality | pytest (GitHub mocked, no network), Ruff, Black, GitHub Actions |
 | Deployment | Multi-stage Docker image running as a non-root user, Render Blueprint |
+
+## Install the command line tool
+
+Available after the first release (see [docs/releasing.md](docs/releasing.md)); until then use `pip install -e .` from a clone, below.
+
+```bash
+pipx install archlens-cli          # or: pip install archlens-cli
+archlens analyze pallets/flask
+```
+
+The PyPI package is called `archlens-cli` (the name `archlens` belongs to another project); the command is `archlens`. It contains only the command line tool. Set `GITHUB_TOKEN` to avoid GitHub's low unauthenticated rate limit. The CLI keeps its reports in a SQLite file, `ArchLens.db` in the current folder (or the database in `DATABASE_URL`), and creates the tables on first use. The web app and REST API are run from a clone or the Docker image, with `pip install "archlens-cli[server]"` or `requirements.txt` for their dependencies.
 
 ## Run locally
 
@@ -170,7 +192,7 @@ jobs:
   archlens:
     runs-on: ubuntu-latest
     steps:
-      - uses: vishnuatgit/ArchLens@main
+      - uses: vishnuatgit/ArchLens@v1
         id: health
         with:
           min-score: 60        # optional: fail the job below this score
@@ -186,6 +208,8 @@ jobs:
 | `comment` | `false` | on `pull_request` events, post or update a single ArchLens comment (score, grade, top fixes, dependency summary) |
 | `github-token` | `github.token` | token used to read repository metadata |
 | `python-version` | `3.11` | Python used to run ArchLens |
+
+Versions: `@v1` is a moving tag that always points at the newest 1.x release (the release workflow moves it); pin an exact tag such as `@v1.1.0`, or a commit SHA, if you want fixed behaviour. Marketplace listing: see [docs/releasing.md](docs/releasing.md).
 
 Outputs: `score`, `grade`, and `vulnerabilities` (known vulnerabilities in pinned dependencies; empty when they could not be checked). Notes: use an Ubuntu runner; pull requests from forks get a read-only token, so the comment is skipped with a warning and the rest still works; the score describes the repository's metadata, not the pull request's diff. This repository runs the action on itself weekly and on demand (`.github/workflows/archlens-health.yml`). Details in [docs/walkthroughs/02-github-action.md](docs/walkthroughs/02-github-action.md).
 

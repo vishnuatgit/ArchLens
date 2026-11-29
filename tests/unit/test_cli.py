@@ -250,3 +250,21 @@ def test_errors_go_to_stderr_in_machine_formats(mock_async_analyze):
     assert result.exit_code == 1
     assert result.stdout == ""
     assert "not found" in result.stderr.lower()
+
+
+def test_version_option_prints_the_version_and_exits():
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
+    assert result.stdout.startswith("archlens ")
+
+
+def test_ensure_schema_creates_the_tables_on_an_empty_database(tmp_path):
+    from sqlalchemy import create_engine, inspect
+
+    from app import cli
+
+    empty = create_engine(f"sqlite:///{tmp_path / 'fresh.db'}")
+    with patch.object(cli, "engine", empty):
+        cli.ensure_schema()
+        cli.ensure_schema()  # idempotent
+    assert {"analyses", "metrics"} <= set(inspect(empty).get_table_names())

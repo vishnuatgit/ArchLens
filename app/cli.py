@@ -3,6 +3,7 @@ import json
 import sys
 from contextlib import nullcontext
 from enum import StrEnum
+from importlib import metadata
 from pathlib import Path
 
 # Force UTF-8 encoding for Windows console (fixes UnicodeEncodeError for checkmarks)
@@ -21,7 +22,7 @@ from app.exceptions import (
     RepositoryNotFoundError,
 )
 from app.models.db_models import Analysis
-from app.repositories.db import SessionLocal
+from app.repositories.db import Base, SessionLocal, engine
 from app.services.analysis_service import AnalysisService
 from app.services.dependency_service import SCORE_NOTE, DependencyScan
 from app.services.metrics_service import DIMENSION_MAX_POINTS, score_tier
@@ -44,8 +45,39 @@ class OutputFormat(StrEnum):
     JSON = "json"
 
 
+def installed_version() -> str:
+    """The version of the installed package, or "unknown" when running from a plain checkout."""
+    try:
+        return metadata.version("archlens-cli")
+    except metadata.PackageNotFoundError:
+        return "unknown"
+
+
+def show_version(value: bool) -> None:
+    if value:
+        typer.echo(f"archlens {installed_version()}")
+        raise typer.Exit()
+
+
+def ensure_schema() -> None:
+    """
+    Creates the tables if they are missing. An installed CLI has no Alembic migrations, so a
+    fresh database file would otherwise fail on its first query; on a database the web app
+    already migrated this does nothing.
+    """
+    Base.metadata.create_all(bind=engine)
+
+
 @app.callback()
-def main() -> None:
+def main(
+    version: bool = typer.Option(
+        False,
+        "--version",
+        callback=show_version,
+        is_eager=True,
+        help="Show the version and exit.",
+    ),
+) -> None:
     """
     ArchLens: engineering health scores for public GitHub repositories.
 
@@ -57,6 +89,7 @@ def main() -> None:
 async def async_analyze(url: str, profile: str) -> dict:
     """Async wrapper to run the AnalysisService."""
     service = AnalysisService()
+    ensure_schema()
     # Provide the database session
     db = SessionLocal()
     try:
