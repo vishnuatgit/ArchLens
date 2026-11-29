@@ -5,6 +5,7 @@ Centralises service instantiation so that routers receive fully-configured
 service instances via `Depends()` rather than importing module-level singletons.
 """
 
+import ipaddress
 import logging
 from datetime import timedelta
 from functools import lru_cache
@@ -44,12 +45,24 @@ def get_client_ip(request: Request) -> str:
     """
     Identifies the caller for per-client rate limiting.
 
-    Behind a reverse proxy (such as Render's) every request arrives from the proxy,
-    so the first X-Forwarded-For entry is used when present. Clients can forge that
-    header, which is acceptable for a demo-level limit.
+    Each proxy appends the address it received the request from to X-Forwarded-For, so
+    only the entries it adds are trustworthy; anything to their left was sent by the client
+    and can be forged. With ARCHLENS_TRUSTED_PROXIES=N the Nth entry from the right is used
+    (Render adds one hop, so the default is 1: the last entry). With 0 proxies, or when the
+    header has fewer than N entries or the chosen entry is not an IP address, the header is
+    ignored and the socket peer is used. (uvicorn run with FORWARDED_ALLOW_IPS=* already
+    replaces the peer with the first, forgeable entry, which is why the header is read here.)
     """
-    forwarded_for = request.headers.get("X-Forwarded-For", "")
-    first_hop = forwarded_for.split(",")[0].strip()
-    if first_hop:
-        return first_hop
-    return request.client.host if request.client else "unknown"
+    peer = request.client.host if request.client else "unknown"
+    trusted = settings.TRUSTED_PROXIES
+    if trusted <= 0:
+        return peer
+    # A client may send the header several times; read every line, in order, as one list
+    forwarded_for = ",".join(request.headers.getlist("x-forwarded-for"))
+    hops = [hop.strip() for hop in forwarded_for.split(",")]
+    if len(hops) < trusted:
+        return peer
+    try:
+        return str(ipaddress.ip_address(hops[-trusted]))
+    except ValueError:
+        return peer

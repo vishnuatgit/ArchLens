@@ -16,10 +16,14 @@ REQUEST_TIMEOUT = 10.0
 # Restricting the characters keeps user input from reaching other API paths.
 _OWNER = r"[A-Za-z0-9][A-Za-z0-9_-]{0,99}"
 _REPO = r"[A-Za-z0-9._-]{1,100}"
+# re.ASCII is required: with IGNORECASE alone, Unicode case folding lets U+212A (Kelvin sign)
+# match [a-z] and U+0131 (dotless i) match the "i" of "github", so non-ASCII names got through.
+# \Z (not $) so a trailing newline cannot slip past the end anchor.
 _URL_PATTERN = re.compile(
-    rf"^(?:https?://)?(?:www\.)?github\.com/({_OWNER})/({_REPO})(?:[/?#].*)?$", re.IGNORECASE
+    rf"^(?:https?://)?(?:www\.)?github\.com/({_OWNER})/({_REPO})(?:[/?#].*)?\Z",
+    re.IGNORECASE | re.ASCII,
 )
-_SLUG_PATTERN = re.compile(rf"^({_OWNER})/({_REPO})$")
+_SLUG_PATTERN = re.compile(rf"^({_OWNER})/({_REPO})\Z", re.ASCII)
 
 
 class GitHubAPIError(Exception):

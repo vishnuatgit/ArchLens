@@ -461,8 +461,8 @@ class TestDemoQuotas:
         assert first.headers["location"] == second.headers["location"]
         assert live_service.github.fetch_repo_metadata.await_count == 1
 
-    def test_per_client_limit_uses_first_forwarded_ip(self, client, live_service):
-        headers = {"X-Forwarded-For": "203.0.113.7, 10.0.0.1"}
+    def test_per_client_limit_uses_last_forwarded_hop(self, client, live_service):
+        headers = {"X-Forwarded-For": "10.0.0.1, 203.0.113.7"}
         for repo in ("owner/one", "owner/two"):
             assert client.post("/analyze", data={"url": repo}, headers=headers).status_code == 303
 

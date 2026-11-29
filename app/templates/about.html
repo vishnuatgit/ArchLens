@@ -188,7 +188,7 @@
             <li><strong>Metadata and dependency files only.</strong> ArchLens reads repository statistics, the root file listing and the dependency files in the root. It does not read source files, run tests or measure coverage.</li>
             <li><strong>Heuristics, not ground truth.</strong> A file earns points by existing, whatever its quality, and stars are a weak proxy for health. Read a low score as a list of things to look at.</li>
             <li><strong>Capped counts.</strong> Contributors and recent commits come from one page of GitHub results, so they stop at {{ api_page_cap }}.</li>
-            <li><strong>Single instance.</strong> The rate limiter lives in memory, resets on restart and trusts the <code>X-Forwarded-For</code> header, which a determined client can forge.</li>
+            <li><strong>Single instance.</strong> The rate limiter lives in memory, resets on restart. It identifies callers by the address the host&rsquo;s proxy appends to <code>X-Forwarded-For</code>, so it cannot tell apart clients behind one shared address.</li>
             <li><strong>Renames are learned, not looked up.</strong> An old name of a renamed repository finds the new one&rsquo;s reports only after someone has analyzed it under the old name once.</li>
             <li><strong>Ephemeral demo storage.</strong> On the free host the SQLite file resets when the service restarts. Example reports come back; other reports, and the badges that point at them, return after someone analyzes the repository again.</li>
             <li><strong>GitHub limits.</strong> Without a token GitHub allows 60 requests an hour, which is five to ten analyses (each uses six requests, plus one for each dependency file it finds).</li>
