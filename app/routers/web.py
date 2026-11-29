@@ -251,6 +251,8 @@ def results(
             "latest_url": latest_url,
             # The badge links to /repo/... so it keeps pointing at the newest report
             "badge_markdown": f"[![ArchLens score]({badge_url})]({latest_url})",
+            # Safe: owner/name match [A-Za-z0-9_.-] and the URLs come from url_for; the string is shown as text, autoescaped
+            # nosemgrep: python.django.security.injection.raw-html-format.raw-html-format
             "badge_html": (
                 f'<a href="{latest_url}"><img src="{badge_url}" alt="ArchLens score"></a>'
             ),

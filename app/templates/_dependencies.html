@@ -7,7 +7,7 @@
             <span class="sev sev-{{ vuln.severity }}">{{ vuln.severity }}</span>
             <div class="vuln-body">
                 <div class="vuln-head">
-                    <a href="{{ vuln.url }}" target="_blank" rel="noopener noreferrer" class="vuln-id mono">{{ vuln.id }}<span class="visually-hidden"> (opens OSV.dev in a new tab)</span></a>
+                    <a href="{{ vuln.url }}" target="_blank" rel="noopener noreferrer" class="vuln-id mono">{{ vuln.id }}<span class="visually-hidden"> (opens OSV.dev in a new tab)</span></a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- fixed https://osv.dev/vulnerability/ prefix; the host is not user input #}
                     <span class="vuln-pkg mono">{{ vuln.package }} {{ vuln.version }}</span>
                     {% for alias in vuln.aliases if alias.startswith("CVE-") %}<span class="muted small mono">{{ alias }}</span>{% endfor %}
                 </div>

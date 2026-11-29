@@ -6,7 +6,9 @@ endpoint must never call GitHub: it only reads analyses already stored in the
 database. Scores refresh when someone runs a new analysis.
 """
 
-from xml.sax.saxutils import escape
+# escape() only encodes text for output; no XML is ever parsed here
+# nosemgrep: python.lang.security.use-defused-xml.use-defused-xml
+from xml.sax.saxutils import escape  # nosec B406
 
 from app.models.db_models import Analysis
 from app.services.metrics_service import grade_for_score, score_tier

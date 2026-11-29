@@ -56,7 +56,7 @@
             </div>
         </details>
         <a class="btn btn-sm" href="/compare?a={{ report.full_name|urlencode }}&amp;profile={{ report.repo_type }}">{{ ui.icon("compare") }}Compare</a>
-        <a class="btn btn-sm" href="{{ report.url }}" rel="noopener">{{ ui.icon("github") }}GitHub{{ ui.icon("external", "icon icon-ext") }}</a>
+        <a class="btn btn-sm" href="{{ report.url }}" rel="noopener">{{ ui.icon("github") }}GitHub{{ ui.icon("external", "icon icon-ext") }}</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- report.url is a github.com URL built by parse_github_url; rerun_url is urlencoded and starts with /? #}
     </div>
 </header>
 
@@ -67,7 +67,7 @@
     <p class="alert-body">
         <span><strong>Example report.</strong> Captured from live GitHub data on {{ report.created_at.strftime("%B %d, %Y") }}, so the numbers reflect that date.</span>
     </p>
-    <a class="btn btn-sm banner-action" href="{{ rerun_url }}">{{ ui.icon("refresh") }}Run a fresh analysis</a>
+    <a class="btn btn-sm banner-action" href="{{ rerun_url }}">{{ ui.icon("refresh") }}Run a fresh analysis</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- report.url is a github.com URL built by parse_github_url; rerun_url is urlencoded and starts with /? #}
 </div>
 {% elif refreshable %}
 <div class="alert alert-info report-banner" role="note">
@@ -75,7 +75,7 @@
     <p class="alert-body">
         <span>This report is from <time datetime="{{ report.created_at.isoformat() }}Z" data-relative>{{ report.created_at.strftime("%B %d, %Y") }}</time>. The repository may have changed since.</span>
     </p>
-    <a class="btn btn-sm banner-action" href="{{ rerun_url }}">{{ ui.icon("refresh") }}Analyze again</a>
+    <a class="btn btn-sm banner-action" href="{{ rerun_url }}">{{ ui.icon("refresh") }}Analyze again</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- report.url is a github.com URL built by parse_github_url; rerun_url is urlencoded and starts with /? #}
 </div>
 {% endif %}
 
