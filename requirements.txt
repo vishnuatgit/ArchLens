@@ -2,7 +2,7 @@
 # installs the same code and ArchLens can check them against OSV.dev like any other repository.
 # Development and CI tools live in requirements-dev.txt.
 fastapi==0.138.1
-uvicorn==0.49.0
+uvicorn==0.54.0
 pydantic==2.13.4
 pydantic-settings==2.14.2
 sqlalchemy==2.0.51
