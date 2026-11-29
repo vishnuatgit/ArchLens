@@ -66,6 +66,17 @@ flowchart TD
 
 `AnalysisService.run()` reports each step to a progress callback; `POST /api/v1/analyze/stream` forwards those events to the browser as newline-delimited JSON. Every user and system flow, with diagrams, files, functions and error paths, is described in **[docs/process-flows.md](docs/process-flows.md)**.
 
+## Scan of 500 Python repositories
+
+On 2026-11-29 ArchLens analysed the 500 most-starred public Python repositories (non-fork, not archived) with the `library` profile: 500 analysed, 0 failed, in 26 minutes with an authenticated token.
+
+- Median score 68 (quartiles 56 and 77; range 21 to 90); 20 repositories earned an A.
+- Most passed: a README (100%), project configuration (98%), a license (93%). Least: type checker config (6%), an environment template (11%) and a source folder (19%).
+- Of the 151 repositories whose pinned dependencies could be checked against OSV.dev, 68 (45%) had at least one known advisory, 4,748 in total.
+- Stars and score are only weakly related (Spearman +0.08).
+
+These are popular projects and heuristic checks on metadata, so read it as a snapshot, not a ranking. Method, limitations, scripts and the CSV data: [docs/scan-2026-11/README.md](docs/scan-2026-11/README.md).
+
 ## Tech stack
 
 | Layer | Choice |
