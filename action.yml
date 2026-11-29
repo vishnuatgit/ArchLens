@@ -72,10 +72,9 @@ runs:
       run: |
         out="$RUNNER_TEMP/archlens"
         mkdir -p "$out"
-        # A throwaway database: the CLI stores its report like the web app does
+        # A throwaway database: the CLI stores its report like the web app does (it creates the tables)
         export DATABASE_URL="sqlite:///${out//\\//}/archlens.db"
         export OUT_DIR="$out"
-        alembic -c "$ACTION_PATH/alembic.ini" upgrade head > /dev/null
 
         args=(analyze "$REPOSITORY" --profile "$PROFILE" --format json --output-dir "$out")
         if [ -n "$MIN_SCORE" ]; then args+=(--min-score "$MIN_SCORE"); fi
