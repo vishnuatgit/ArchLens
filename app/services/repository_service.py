@@ -5,6 +5,7 @@ from datetime import datetime
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from app.log_safety import clean
 from app.models.db_models import Analysis, Metric, Repository, RepositoryAlias
 from app.services.dependency_service import DependencyScan
 
@@ -41,7 +42,7 @@ class RepositoryService:
             db.add(repo)
             db.commit()
             db.refresh(repo)
-            logger.info(f"Created new repository record: {owner}/{name}")
+            logger.info(f"Created new repository record: {clean(owner)}/{clean(name)}")
         return repo
 
     def resolve_url(self, db: Session, url: str) -> str:
@@ -73,7 +74,7 @@ class RepositoryService:
                 alias.repository_id = repository.id
             else:
                 db.add(RepositoryAlias(repository_id=repository.id, url=requested_url))
-            logger.info(f"Recorded rename: {requested_url} -> {repository.url}")
+            logger.info(f"Recorded rename: {clean(requested_url)} -> {clean(repository.url)}")
         db.commit()
 
     def save_analysis(

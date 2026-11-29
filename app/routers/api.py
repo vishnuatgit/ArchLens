@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.dependencies import get_analysis_service, get_client_ip, get_repository_service
 from app.exceptions import AnalysisNotFoundError, ArchLensError, InvalidRepositoryURLError
+from app.log_safety import clean
 from app.models.db_models import Analysis
 from app.repositories.db import get_db
 from app.schemas.schemas import (
@@ -140,7 +141,9 @@ async def analyze_repository(
     client_ip: str = Depends(get_client_ip),
 ):
     """Executes a full repository scan and returns the complete analysis report."""
-    logger.info(f"API Trigger: Analyzing {payload.url!r} (Profile: {payload.repo_type})")
+    logger.info(
+        f"API Trigger: Analyzing {clean(payload.url)} (Profile: {clean(payload.repo_type)})"
+    )
     result = await analysis_svc.run(
         db=db, url=payload.url, repo_type=payload.repo_type, client_id=client_ip
     )
@@ -198,7 +201,7 @@ async def stream_analysis(
                 }
             )
         except Exception:
-            logger.exception(f"Streamed analysis crashed for {payload.url}")
+            logger.exception(f"Streamed analysis crashed for {clean(payload.url)}")
             events.put_nowait(
                 {
                     "event": "error",
@@ -255,7 +258,7 @@ async def analyze_repository_stream(
     """Streams the progress of one analysis as newline-delimited JSON."""
     if parse_github_url(payload.url) == (None, None):
         raise InvalidRepositoryURLError(payload.url)
-    logger.info(f"API Stream: Analyzing {payload.url} (Profile: {payload.repo_type})")
+    logger.info(f"API Stream: Analyzing {clean(payload.url)} (Profile: {clean(payload.repo_type)})")
     return StreamingResponse(
         stream_analysis(request, payload, db, analysis_svc, client_ip),
         media_type=NDJSON,

@@ -26,6 +26,7 @@ from typing import Any
 
 import httpx
 
+from app.log_safety import clean
 from app.services.github_service import GitHubAPIError, GitHubService
 
 logger = logging.getLogger("ArchLens.dependency_service")
@@ -353,7 +354,7 @@ def parse_manifests(texts: dict[str, str]) -> tuple[list[Dependency], list[str]]
             elif name != "package-lock.json":
                 dependencies += parse_requirements_txt(text, name)
         except (ValueError, AttributeError, TypeError) as e:
-            logger.warning(f"Could not parse {name}: {e}")
+            logger.warning(f"Could not parse {clean(name)}: {clean(e)}")
             notes.append(f"{name} could not be parsed and was skipped.")
     return _dedupe(dependencies), notes
 
@@ -587,7 +588,7 @@ async def scan_dependencies(
                 *(github.fetch_file_text(owner, repo, name) for name in wanted)
             )
     except (GitHubAPIError, TimeoutError) as e:
-        logger.warning(f"Could not read the manifests of {owner}/{repo}: {e}")
+        logger.warning(f"Could not read the manifests of {clean(owner)}/{clean(repo)}: {clean(e)}")
         return DependencyScan(
             status="error", notes=["GitHub did not return the dependency files, so none were read."]
         )
@@ -612,6 +613,8 @@ async def scan_dependencies(
             )
         scan.vulnerability_check = "ok" if scan.checked else "skipped"
     except (httpx.HTTPError, ValueError, KeyError, TypeError, TimeoutError) as e:
-        logger.warning(f"OSV check failed for {owner}/{repo}: {e.__class__.__name__}: {e}")
+        logger.warning(
+            f"OSV check failed for {clean(owner)}/{clean(repo)}: {e.__class__.__name__}: {clean(e)}"
+        )
         scan.vulnerability_check = "unavailable"
     return scan
