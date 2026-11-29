@@ -1,4 +1,4 @@
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     ANALYSIS_CACHE_MINUTES: int = 60
     ANALYSIS_RATE_LIMIT: int = 5
     ANALYSIS_RATE_WINDOW_SECONDS: int = 600
+
+    # How many reverse proxies sit in front of the app and append to X-Forwarded-For. The caller's
+    # address is the Nth entry from the right; entries further left are client-controlled.
+    # 1 suits Render (one hop); use 0 when the app is reachable directly (the header is ignored).
+    TRUSTED_PROXIES: int = Field(default=1, ge=0, validation_alias="ARCHLENS_TRUSTED_PROXIES")
 
     # Load the bundled example reports on startup when the database is empty
     SEED_EXAMPLES: bool = True
