@@ -140,7 +140,7 @@ async def analyze_repository(
     client_ip: str = Depends(get_client_ip),
 ):
     """Executes a full repository scan and returns the complete analysis report."""
-    logger.info(f"API Trigger: Analyzing {payload.url} (Profile: {payload.repo_type})")
+    logger.info(f"API Trigger: Analyzing {payload.url!r} (Profile: {payload.repo_type})")
     result = await analysis_svc.run(
         db=db, url=payload.url, repo_type=payload.repo_type, client_id=client_ip
     )
