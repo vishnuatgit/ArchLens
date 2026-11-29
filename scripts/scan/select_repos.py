@@ -9,7 +9,7 @@ Python, not archived, not a fork, ordered by stars. The query, the date and the 
 
 import argparse
 import json
-import subprocess
+import subprocess  # nosec B404
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,8 +17,10 @@ from pathlib import Path
 QUERY = "language:Python fork:false archived:false stars:>1000"
 
 
+# The argv list is fixed (the `gh` CLI found on PATH by design, no shell); only a constant query
+# and an integer page number are interpolated, so there is no untrusted input.  Hence the nosec.
 def search_page(page: int) -> dict:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603 B607
         [
             "gh",
             "api",

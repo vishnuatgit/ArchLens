@@ -61,12 +61,12 @@
 
             <nav class="nav-links" id="site-nav" aria-label="Main">
                 {% for href, label, icon_name, active in nav %}
-                <a href="{{ href }}" class="nav-link"{% if active %} aria-current="page"{% endif %}>{{ ui.icon(icon_name, "nav-icon") }}<span>{{ label }}</span></a>
+                <a href="{{ href }}" class="nav-link"{% if active %} aria-current="page"{% endif %}>{{ ui.icon(icon_name, "nav-icon") }}<span>{{ label }}</span></a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
                 {% endfor %}
             </nav>
 
             <div class="nav-actions">
-                <a class="icon-btn nav-source" href="{{ site.repo_url }}" rel="noopener" aria-label="Source on GitHub" data-tip="Source on GitHub" data-tip-align="end">{{ ui.icon("github") }}</a>
+                <a class="icon-btn nav-source" href="{{ site.repo_url }}" rel="noopener" aria-label="Source on GitHub" data-tip="Source on GitHub" data-tip-align="end">{{ ui.icon("github") }}</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
                 <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch to light theme" data-tip="Switch theme" data-tip-align="end">
                     {{ ui.icon("sun", "icon icon-sun") }}{{ ui.icon("moon", "icon icon-moon") }}
                 </button>
@@ -90,10 +90,10 @@
                 <span><strong>ArchLens</strong> scores public GitHub repositories from their metadata. It never clones or runs code.</span>
             </p>
             <nav class="footer-links" aria-label="Footer">
-                <a href="{{ site.repo_url }}" rel="noopener">Source on GitHub</a>
+                <a href="{{ site.repo_url }}" rel="noopener">Source on GitHub</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
                 <a href="/docs">API docs</a>
                 <a href="/scoring">How scoring works</a>
-                <a href="{{ site.portfolio_url }}" rel="noopener">Built by {{ site.author }}</a>
+                <a href="{{ site.portfolio_url }}" rel="noopener">Built by {{ site.author }}</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
             </nav>
         </div>
     </footer>

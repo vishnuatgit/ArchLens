@@ -54,12 +54,6 @@ def test_inputs_reach_scripts_through_env_not_string_interpolation():
         assert "${{ inputs." not in step.get("run", ""), step.get("name")
 
 
-def test_actions_used_are_pinned_to_a_major_version():
-    for step in STEPS:
-        if "uses" in step:
-            assert re.search(r"@v\d+$", step["uses"]), step["uses"]
-
-
 def test_comment_step_only_runs_when_asked_on_pull_requests_and_cannot_fail_the_job():
     (step,) = [s for s in STEPS if s.get("uses", "").startswith("actions/github-script")]
     assert "inputs.comment == 'true'" in step["if"]

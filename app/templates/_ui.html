@@ -54,7 +54,7 @@
 } -%}
 
 {% macro icon(name, cls="icon") -%}
-<svg class="{{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ ICONS[name]|safe }}</svg>
+<svg class="{{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ ICONS[name]|safe }}</svg> {# nosemgrep: python.flask.security.xss.audit.template-unescaped-with-safe.template-unescaped-with-safe -- ICONS is a constant dict of SVG fragments defined in this file #}
 {%- endmacro %}
 
 {#- Grade badge, coloured like the original: A green, B cyan, C amber, D and F red -#}

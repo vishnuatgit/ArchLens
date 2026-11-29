@@ -35,7 +35,7 @@
     <div class="toc-links">
         <a href="/scoring">{{ ui.icon("ruler") }}How scoring works</a>
         <a href="/docs">{{ ui.icon("api") }}REST API docs</a>
-        <a href="{{ site.repo_url }}" rel="noopener">{{ ui.icon("github") }}Source on GitHub</a>
+        <a href="{{ site.repo_url }}" rel="noopener">{{ ui.icon("github") }}Source on GitHub</a> {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
     </div>
 </nav>
 
@@ -198,8 +198,8 @@
     <section class="card about-section author" aria-labelledby="author-title">
         <h2 id="author-title" class="about-title">Who built it</h2>
         <p>
-            Designed and built by <a href="{{ site.portfolio_url }}" rel="noopener">{{ site.author }}</a>.
-            The source, tests and deployment config are on <a href="{{ site.repo_url }}" rel="noopener">GitHub</a>,
+            Designed and built by <a href="{{ site.portfolio_url }}" rel="noopener">{{ site.author }}</a>. {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
+            The source, tests and deployment config are on <a href="{{ site.repo_url }}" rel="noopener">GitHub</a>, {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- value from server-side site config, not user input #}
             and the REST API is documented at <a href="/docs">/docs</a>.
         </p>
     </section>

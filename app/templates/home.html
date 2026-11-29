@@ -280,7 +280,7 @@
         {# <wbr> after each slash lets a long path wrap at a slash on phones #}
         <ul class="request-list mono">
             {% for path in ["", "/languages", "/contributors", "/contents/", "/commits?since=30 days ago", "/contents/.github/workflows"] %}
-            <li><span class="verb">GET</span><span class="path">{{ ("/repos/{owner}/{repo}" ~ path)|replace("/", "/<wbr>")|safe }}</span></li>
+            <li><span class="verb">GET</span><span class="path">{{ ("/repos/{owner}/{repo}" ~ path)|replace("/", "/<wbr>")|safe }}</span></li> {# nosemgrep: python.flask.security.xss.audit.template-unescaped-with-safe.template-unescaped-with-safe -- built from a constant list in this template; no user input #}
             {% endfor %}
         </ul>
         <div class="readonly-links">
