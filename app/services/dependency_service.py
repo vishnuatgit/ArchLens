@@ -205,9 +205,10 @@ class DependencyScan:
 # Parsing the manifests (pure functions: text in, dependencies out)
 # ---------------------------------------------------------------------------
 
+# Patterns using \d or \w carry re.ASCII, which otherwise match other scripts' digits and letters
 _REQUIREMENT = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(.*)$")
 _EXACT_PIN = re.compile(r"^===?([A-Za-z0-9][A-Za-z0-9._+!-]*)$")
-_EXACT_SEMVER = re.compile(r"^v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$")
+_EXACT_SEMVER = re.compile(r"^v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$", re.ASCII)
 
 
 def normalize_pypi_name(name: str) -> str:
@@ -309,7 +310,7 @@ def parse_go_mod(text: str, source: str = "go.mod") -> list[Dependency]:
 # Finding and reading the manifests
 # ---------------------------------------------------------------------------
 
-_REQUIREMENTS_NAME = re.compile(r"^requirements[\w.-]*\.txt$")
+_REQUIREMENTS_NAME = re.compile(r"^requirements[\w.-]*\.txt$", re.ASCII)
 
 
 def select_manifests(root_contents: list[dict[str, Any]]) -> dict[str, int]:
@@ -434,7 +435,7 @@ def advisory_severity(record: dict[str, Any]) -> str:
 
 def _version_key(version: str) -> tuple[int, ...]:
     """Numbers in a version, so '1.10.0' sorts after '1.9.0'. An approximation, not full PEP 440."""
-    return tuple(int(n) for n in re.findall(r"\d+", version))
+    return tuple(int(n) for n in re.findall(r"\d+", version, re.ASCII))
 
 
 def fixed_version(record: dict[str, Any], dependency: Dependency) -> str | None:
