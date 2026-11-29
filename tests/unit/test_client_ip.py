@@ -10,8 +10,9 @@ from app.services.rate_limiter import SlidingWindowRateLimiter
 PEER = "192.0.2.50"
 
 
-def make_request(forwarded_for: str | None, peer: str | None = PEER) -> Request:
-    headers = [(b"x-forwarded-for", forwarded_for.encode())] if forwarded_for is not None else []
+def make_request(forwarded_for: str | list[str] | None, peer: str | None = PEER) -> Request:
+    values = [forwarded_for] if isinstance(forwarded_for, str) else forwarded_for or []
+    headers = [(b"x-forwarded-for", value.encode()) for value in values]
     return Request(
         {
             "type": "http",
@@ -54,6 +55,12 @@ def test_forged_leading_entries_cannot_mint_a_fresh_bucket(proxies):
     ]
     assert results[:2] == [None, None]
     assert all(r is not None for r in results[2:])
+
+
+def test_repeated_header_lines_are_read_as_one_list(proxies):
+    """A forged first header line must not hide the entry the proxy appended last."""
+    proxies(1)
+    assert get_client_ip(make_request(["198.51.100.9", "203.0.113.7"])) == "203.0.113.7"
 
 
 def test_two_proxies_use_the_second_from_the_right(proxies):

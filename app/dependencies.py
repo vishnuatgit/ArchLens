@@ -50,13 +50,16 @@ def get_client_ip(request: Request) -> str:
     and can be forged. With ARCHLENS_TRUSTED_PROXIES=N the Nth entry from the right is used
     (Render adds one hop, so the default is 1: the last entry). With 0 proxies, or when the
     header has fewer than N entries or the chosen entry is not an IP address, the header is
-    ignored and the socket peer is used.
+    ignored and the socket peer is used. (uvicorn run with FORWARDED_ALLOW_IPS=* already
+    replaces the peer with the first, forgeable entry, which is why the header is read here.)
     """
     peer = request.client.host if request.client else "unknown"
     trusted = settings.TRUSTED_PROXIES
     if trusted <= 0:
         return peer
-    hops = [hop.strip() for hop in request.headers.get("X-Forwarded-For", "").split(",")]
+    # A client may send the header several times; read every line, in order, as one list
+    forwarded_for = ",".join(request.headers.getlist("x-forwarded-for"))
+    hops = [hop.strip() for hop in forwarded_for.split(",")]
     if len(hops) < trusted:
         return peer
     try:
