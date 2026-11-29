@@ -61,16 +61,19 @@ def test_build_hook_drops_only_web_only_modules():
 
 def test_release_workflow_publishes_with_trusted_publishing_from_a_separate_job():
     assert list(RELEASE[True]) == ["release"]  # PyYAML reads the key `on` as True
-    assert RELEASE["permissions"] == {"contents": "read"}
+    assert RELEASE["permissions"] == {}  # each job asks for its own
     jobs = RELEASE["jobs"]
     assert jobs["publish-pypi"]["needs"] == "build"
     assert jobs["publish-pypi"]["environment"] == "pypi"
     assert jobs["publish-pypi"]["permissions"]["id-token"] == "write"
     uses = [s.get("uses", "") for s in jobs["publish-pypi"]["steps"]]
-    assert "pypa/gh-action-pypi-publish@release/v1" in uses
-    assert not any(
-        "id-token" in (j.get("permissions") or {}) for n, j in jobs.items() if n != "publish-pypi"
-    )
+    assert any(u.startswith("pypa/gh-action-pypi-publish@") for u in uses)
+    # Only the publish job (Trusted Publishing) and the build job (provenance attestation) get a
+    # token; the tag-moving job never does
+    assert {n for n, j in jobs.items() if "id-token" in (j.get("permissions") or {})} == {
+        "build",
+        "publish-pypi",
+    }
 
 
 def test_only_the_major_tag_job_can_write_contents():
@@ -79,4 +82,4 @@ def test_only_the_major_tag_job_can_write_contents():
         n for n, j in jobs.items() if (j.get("permissions") or {}).get("contents") == "write"
     ]
     assert writers == ["move-major-tag"]
-    assert jobs["move-major-tag"]["needs"] == "publish-pypi"
+    assert "publish-pypi" in jobs["move-major-tag"]["needs"]

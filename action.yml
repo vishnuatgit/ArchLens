@@ -50,7 +50,7 @@ runs:
   using: composite
   steps:
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: ${{ inputs.python-version }}
 
@@ -58,7 +58,13 @@ runs:
       shell: bash
       env:
         ACTION_PATH: ${{ github.action_path }}
-      run: python -m pip install --quiet --editable "$ACTION_PATH"
+      run: |
+        set -euo pipefail
+        # Every runtime dependency at the exact version in requirements.txt, as prebuilt wheels
+        # only (--only-binary): no setup.py or build script of a dependency runs on the runner.
+        # ArchLens itself is then installed without resolving anything new (--no-deps).
+        python -m pip install --quiet --only-binary=:all: --requirement "$ACTION_PATH/requirements.txt"
+        python -m pip install --quiet --no-deps --editable "$ACTION_PATH"
 
     - name: Analyze
       id: analyze
@@ -70,6 +76,25 @@ runs:
         PROFILE: ${{ inputs.profile }}
         MIN_SCORE: ${{ inputs.min-score }}
       run: |
+        set -euo pipefail
+
+        # Validate every input before it is used. The token is never printed.
+        if ! [[ "$REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+          echo "::error::Input 'repository' must look like owner/name (letters, digits, '.', '_' and '-')."
+          exit 1
+        fi
+        case "$PROFILE" in
+          library | personal | enterprise) ;;
+          *)
+            echo "::error::Input 'profile' must be one of: library, personal, enterprise."
+            exit 1
+            ;;
+        esac
+        if [ -n "$MIN_SCORE" ] && ! [[ "$MIN_SCORE" =~ ^([0-9]|[1-9][0-9]|100)$ ]]; then
+          echo "::error::Input 'min-score' must be a whole number from 0 to 100, or empty."
+          exit 1
+        fi
+
         out="$RUNNER_TEMP/archlens"
         mkdir -p "$out"
         # A throwaway database: the CLI stores its report like the web app does (it creates the tables)
@@ -106,13 +131,15 @@ runs:
 
     - name: Write job summary
       shell: bash
-      run: cat "$RUNNER_TEMP/archlens/report.md" >> "$GITHUB_STEP_SUMMARY"
+      run: |
+        set -euo pipefail
+        cat "$RUNNER_TEMP/archlens/report.md" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Post or update the pull-request comment
       if: inputs.comment == 'true' && github.event_name == 'pull_request'
       # Pull requests from forks get a read-only token and cannot comment: warn, do not fail
       continue-on-error: true
-      uses: actions/github-script@v9
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         COMMENT_FILE: ${{ runner.temp }}/archlens/comment.md
       with:
@@ -140,5 +167,6 @@ runs:
         SCORE: ${{ steps.analyze.outputs.score }}
         MIN_SCORE: ${{ inputs.min-score }}
       run: |
+        set -euo pipefail
         echo "::error::ArchLens score $SCORE is below the minimum of $MIN_SCORE."
         exit 1
