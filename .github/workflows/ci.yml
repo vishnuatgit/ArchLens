@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Every job here only reads the repository
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -17,9 +21,22 @@ jobs:
       - name: Install lint tools
         run: pip install ruff==0.17.2 black==26.10.1
       - name: Ruff
-        run: ruff check app tests
+        run: ruff check app tests evals
       - name: Black
-        run: black --check app tests
+        run: black --check app tests evals
+
+  # Known vulnerabilities in the pinned runtime dependencies (the same ones the Docker image installs)
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: pip-audit
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
 
   test:
     runs-on: ubuntu-latest
