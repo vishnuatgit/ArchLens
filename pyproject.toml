@@ -28,7 +28,7 @@ classifiers = [
 # What the `archlens` command needs. The web app and REST API need the `server` extra too.
 dependencies = [
     "pydantic-settings>=2.3.3",
-    "sqlalchemy>=2.0.31",
+    "sqlalchemy>=2.1.9",
     "httpx>=0.27.0",
     "typer>=0.12.3",
     "rich>=13.7.1",
