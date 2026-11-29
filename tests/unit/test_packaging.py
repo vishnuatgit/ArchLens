@@ -4,6 +4,7 @@ import importlib.util
 import tomllib
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,6 +38,7 @@ def test_wheel_packages_leave_out_the_web_app_and_tests():
 
 
 def test_build_hook_drops_only_web_only_modules():
+    pytest.importorskip("setuptools")  # absent from a bare Python 3.12 environment
     spec = importlib.util.spec_from_file_location("archlens_setup_hook", ROOT / "setup.py")
     source = (ROOT / "setup.py").read_text(encoding="utf-8")
     assert spec is not None
