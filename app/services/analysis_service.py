@@ -19,6 +19,7 @@ from app.exceptions import (
     TooManyAnalysesError,
     UpstreamServiceError,
 )
+from app.log_safety import clean
 from app.models.db_models import Analysis
 from app.services.dependency_service import DependencyScan, scan_dependencies
 from app.services.github_service import (
@@ -149,7 +150,9 @@ class AnalysisService:
                 db, canonical_github_url(owner, repo_name), repo_type, now - self.cache_ttl
             )
             if recent:
-                logger.info(f"Reusing analysis id={recent.id} for {owner}/{repo_name}")
+                logger.info(
+                    f"Reusing analysis id={recent.id} for {clean(owner)}/{clean(repo_name)}"
+                )
                 age_seconds = max(0, int((now - recent.created_at).total_seconds()))
                 report("reuse", analysis_id=recent.id, age_seconds=age_seconds)
                 return self._result_from_analysis(recent)
@@ -171,7 +174,7 @@ class AnalysisService:
             if counted:
                 self.rate_limiter.refund(client_id)
 
-        logger.info(f"Starting analysis for {owner}/{repo_name}")
+        logger.info(f"Starting analysis for {clean(owner)}/{clean(repo_name)}")
         finished_calls = 0
 
         async def tracked(call: str, request: Awaitable[T]) -> T:
@@ -225,7 +228,9 @@ class AnalysisService:
             refund()
             if e.status_code == 401:
                 logger.error("GitHub rejected the configured GITHUB_TOKEN (401); check the token")
-            logger.error(f"GitHub API error while analyzing {owner}/{repo_name}: {e}")
+            logger.error(
+                f"GitHub API error while analyzing {clean(owner)}/{clean(repo_name)}: {clean(e)}"
+            )
             detail = f"HTTP {e.status_code}" if e.status_code else "network error"
             raise UpstreamServiceError(detail) from e
 
@@ -237,7 +242,7 @@ class AnalysisService:
                 self.github, owner, repo_name, root_contents, self.osv_client
             )
         except Exception:
-            logger.exception(f"Dependency scan crashed for {owner}/{repo_name}")
+            logger.exception(f"Dependency scan crashed for {clean(owner)}/{clean(repo_name)}")
             dependency_scan = DependencyScan(
                 status="error", notes=["The dependency scan failed unexpectedly."]
             )
@@ -274,7 +279,8 @@ class AnalysisService:
         duration = round(time.perf_counter() - start_time, 3)
 
         logger.info(
-            f"Analysis complete for {owner}/{repo_name} | Score: {overall_score} | Duration: {duration}s"
+            f"Analysis complete for {clean(owner)}/{clean(repo_name)} | Score: {overall_score} "
+            f"| Duration: {duration}s"
         )
 
         # Step 5: Persist results to database inside a transaction
@@ -298,7 +304,9 @@ class AnalysisService:
                 dependency_scan=dependency_scan,
             )
         except Exception as e:
-            logger.error(f"Failed to persist analysis for {owner}/{repo_name}: {e}")
+            logger.error(
+                f"Failed to persist analysis for {clean(owner)}/{clean(repo_name)}: {clean(e)}"
+            )
             raise PersistenceError(
                 f"Failed to save analysis results for {owner}/{repo_name}."
             ) from e

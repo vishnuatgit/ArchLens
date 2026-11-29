@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.dependencies import get_analysis_service, get_client_ip, get_repository_service
 from app.exceptions import ArchLensError, InvalidRepositoryURLError
+from app.log_safety import clean
 from app.models.db_models import Analysis
 from app.repositories.db import get_db
 from app.services.analysis_service import AnalysisService
@@ -198,7 +199,7 @@ async def analyze(
 
     except ArchLensError as e:
         log = logger.error if e.status_code >= 500 else logger.warning
-        log(f"Analysis failed for URL: {url} | {e.error_code} | {e.message}")
+        log(f"Analysis failed for URL: {clean(url)} | {e.error_code} | {clean(e.message)}")
         return render_home(
             request,
             db,
@@ -373,7 +374,7 @@ async def _resolve_compare_side(
                 db=db, url=query, repo_type=profile, client_id=client_ip
             )
         except ArchLensError as e:
-            logger.warning(f"Compare could not analyze {query} | {e.error_code}")
+            logger.warning(f"Compare could not analyze {clean(query)} | {e.error_code}")
             return CompareSide(
                 query,
                 error=e.message,

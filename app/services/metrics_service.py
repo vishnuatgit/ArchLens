@@ -4,6 +4,8 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
+from app.log_safety import clean
+
 logger = logging.getLogger("ArchLens.metrics_service")
 
 
@@ -314,7 +316,9 @@ class MetricsService:
                 )
                 days_since_push = (datetime.now(UTC).replace(tzinfo=None) - pushed_dt).days
             except Exception as e:
-                logger.error(f"Error parsing pushed_at timestamp '{pushed_at_str}': {e}")
+                logger.error(
+                    f"Error parsing pushed_at timestamp '{clean(pushed_at_str)}': {clean(e)}"
+                )
 
         recent, quarter, half_year = PUSH_RECENCY_BANDS
         if days_since_push <= recent.limit:
