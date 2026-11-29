@@ -42,7 +42,7 @@ dev = [
 ]
 # Optional: run on PostgreSQL instead of SQLite (set DATABASE_URL to a postgresql:// URL)
 postgres = [
-    "psycopg[binary]>=3.1",
+    "psycopg[binary]>=3.3.9",
 ]
 
 [tool.pytest.ini_options]
