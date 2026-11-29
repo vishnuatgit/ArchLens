@@ -1,0 +1,66 @@
+{
+  "contributor_count": 1,
+  "languages": {
+    "CSS": 12492,
+    "HTML": 8927,
+    "JavaScript": 27547
+  },
+  "metadata": {
+    "forks_count": 0,
+    "full_name": "vishnuatgit/carbon-footprint-tracker",
+    "open_issues_count": 0,
+    "pushed_at": "2026-10-23T06:18:16Z",
+    "size": 89,
+    "stargazers_count": 1
+  },
+  "recent_commit_count": 0,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "docs",
+      "type": "dir"
+    },
+    {
+      "name": "index.html",
+      "type": "file"
+    },
+    {
+      "name": "package.json",
+      "type": "file"
+    },
+    {
+      "name": "src",
+      "type": "dir"
+    },
+    {
+      "name": "style.css",
+      "type": "file"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "ci.yml",
+      "type": "file"
+    }
+  ]
+}

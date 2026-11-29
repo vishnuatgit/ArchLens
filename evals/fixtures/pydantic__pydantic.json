@@ -1,0 +1,165 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "HTML": 2544,
+    "JavaScript": 4369,
+    "Makefile": 9449,
+    "Python": 8619639,
+    "Rust": 1380486,
+    "Shell": 1415
+  },
+  "metadata": {
+    "forks_count": 3296,
+    "full_name": "pydantic/pydantic",
+    "open_issues_count": 662,
+    "pushed_at": "2026-11-25T18:20:35Z",
+    "size": 474476,
+    "stargazers_count": 29731
+  },
+  "recent_commit_count": 100,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".agents",
+      "type": "dir"
+    },
+    {
+      "name": ".git-blame-ignore-revs",
+      "type": "file"
+    },
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": ".hyperlint",
+      "type": "dir"
+    },
+    {
+      "name": ".markdownlint.yaml",
+      "type": "file"
+    },
+    {
+      "name": ".pre-commit-config.yaml",
+      "type": "file"
+    },
+    {
+      "name": ".yamlfmt.yaml",
+      "type": "file"
+    },
+    {
+      "name": "AGENTS.md",
+      "type": "file"
+    },
+    {
+      "name": "CITATION.cff",
+      "type": "file"
+    },
+    {
+      "name": "CONTRIBUTING.md",
+      "type": "file"
+    },
+    {
+      "name": "HISTORY.md",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "Makefile",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "SECURITY.md",
+      "type": "file"
+    },
+    {
+      "name": "build-docs.sh",
+      "type": "file"
+    },
+    {
+      "name": "docs",
+      "type": "dir"
+    },
+    {
+      "name": "mkdocs.yml",
+      "type": "file"
+    },
+    {
+      "name": "pydantic-core",
+      "type": "dir"
+    },
+    {
+      "name": "pydantic",
+      "type": "dir"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "release",
+      "type": "dir"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    },
+    {
+      "name": "uv.lock",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "backport.yml",
+      "type": "file"
+    },
+    {
+      "name": "ci.yml",
+      "type": "file"
+    },
+    {
+      "name": "codspeed.yml",
+      "type": "file"
+    },
+    {
+      "name": "coverage.yml",
+      "type": "file"
+    },
+    {
+      "name": "docs-navigation.yml",
+      "type": "file"
+    },
+    {
+      "name": "enforce-issue-assignment.yml",
+      "type": "file"
+    },
+    {
+      "name": "integration.yml",
+      "type": "file"
+    },
+    {
+      "name": "third-party.yml",
+      "type": "file"
+    },
+    {
+      "name": "update-pydantic-people.yml",
+      "type": "file"
+    },
+    {
+      "name": "upload-previews.yml",
+      "type": "file"
+    }
+  ]
+}

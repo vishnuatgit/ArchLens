@@ -1,0 +1,21 @@
+{
+  "contributor_count": 3,
+  "languages": {},
+  "metadata": {
+    "forks_count": 7782,
+    "full_name": "octocat/Hello-World",
+    "open_issues_count": 7597,
+    "pushed_at": "2024-08-20T23:54:42Z",
+    "size": 1,
+    "stargazers_count": 4070
+  },
+  "recent_commit_count": 0,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": "README",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": []
+}

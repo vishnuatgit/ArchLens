@@ -1,0 +1,125 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "Cython": 640,
+    "Python": 21032042
+  },
+  "metadata": {
+    "forks_count": 2008,
+    "full_name": "sqlalchemy/sqlalchemy",
+    "open_issues_count": 222,
+    "pushed_at": "2026-11-24T19:36:01Z",
+    "size": 104527,
+    "stargazers_count": 12314
+  },
+  "recent_commit_count": 83,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".git-blame-ignore-revs",
+      "type": "file"
+    },
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": ".gitreview",
+      "type": "file"
+    },
+    {
+      "name": ".pre-commit-config.yaml",
+      "type": "file"
+    },
+    {
+      "name": "AUTHORS",
+      "type": "file"
+    },
+    {
+      "name": "CHANGES.rst",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "MANIFEST.in",
+      "type": "file"
+    },
+    {
+      "name": "README.dialects.rst",
+      "type": "file"
+    },
+    {
+      "name": "README.rst",
+      "type": "file"
+    },
+    {
+      "name": "README.unittests.rst",
+      "type": "file"
+    },
+    {
+      "name": "doc",
+      "type": "dir"
+    },
+    {
+      "name": "examples",
+      "type": "dir"
+    },
+    {
+      "name": "lib",
+      "type": "dir"
+    },
+    {
+      "name": "noxfile.py",
+      "type": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "reap_dbs.py",
+      "type": "file"
+    },
+    {
+      "name": "setup.cfg",
+      "type": "file"
+    },
+    {
+      "name": "setup.py",
+      "type": "file"
+    },
+    {
+      "name": "test",
+      "type": "dir"
+    },
+    {
+      "name": "tools",
+      "type": "dir"
+    },
+    {
+      "name": "tox.ini",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "create-wheels.yaml",
+      "type": "file"
+    },
+    {
+      "name": "run-on-pr.yaml",
+      "type": "file"
+    },
+    {
+      "name": "run-test.yaml",
+      "type": "file"
+    }
+  ]
+}

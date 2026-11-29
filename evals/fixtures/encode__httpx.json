@@ -1,0 +1,77 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "Python": 570031,
+    "Shell": 2821
+  },
+  "metadata": {
+    "forks_count": 2011,
+    "full_name": "encode/httpx",
+    "open_issues_count": 168,
+    "pushed_at": "2026-11-26T16:06:39Z",
+    "size": 9020,
+    "stargazers_count": 15881
+  },
+  "recent_commit_count": 6,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": "CHANGELOG.md",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE.md",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "docs",
+      "type": "dir"
+    },
+    {
+      "name": "httpx",
+      "type": "dir"
+    },
+    {
+      "name": "mkdocs.yml",
+      "type": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "type": "file"
+    },
+    {
+      "name": "scripts",
+      "type": "dir"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "publish.yml",
+      "type": "file"
+    },
+    {
+      "name": "test-suite.yml",
+      "type": "file"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "contributor_count": 1,
+  "languages": {
+    "CSS": 256,
+    "HTML": 355
+  },
+  "metadata": {
+    "forks_count": 161760,
+    "full_name": "octocat/Spoon-Knife",
+    "open_issues_count": 21853,
+    "pushed_at": "2024-08-21T15:25:42Z",
+    "size": 2,
+    "stargazers_count": 14252
+  },
+  "recent_commit_count": 0,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "index.html",
+      "type": "file"
+    },
+    {
+      "name": "styles.css",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": []
+}

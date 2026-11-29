@@ -1,0 +1,60 @@
+{
+  "contributor_count": 1,
+  "languages": {
+    "Python": 33161
+  },
+  "metadata": {
+    "forks_count": 0,
+    "full_name": "vishnuatgit/CLI_Task_Tracker",
+    "open_issues_count": 0,
+    "pushed_at": "2026-11-02T09:03:36Z",
+    "size": 21,
+    "stargazers_count": 1
+  },
+  "recent_commit_count": 0,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".gitattributes",
+      "type": "file"
+    },
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "requirements-dev.txt",
+      "type": "file"
+    },
+    {
+      "name": "src",
+      "type": "dir"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "ci.yml",
+      "type": "file"
+    }
+  ]
+}

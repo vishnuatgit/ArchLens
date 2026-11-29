@@ -1,0 +1,156 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "CSS": 25,
+    "HTML": 480,
+    "JavaScript": 1066,
+    "Python": 4775077,
+    "Shell": 574
+  },
+  "metadata": {
+    "forks_count": 10429,
+    "full_name": "fastapi/fastapi",
+    "open_issues_count": 49,
+    "pushed_at": "2026-11-24T11:14:37Z",
+    "size": 58785,
+    "stargazers_count": 105056
+  },
+  "recent_commit_count": 100,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": ".pre-commit-config.yaml",
+      "type": "file"
+    },
+    {
+      "name": ".python-version",
+      "type": "file"
+    },
+    {
+      "name": "CITATION.cff",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "docs",
+      "type": "dir"
+    },
+    {
+      "name": "docs_src",
+      "type": "dir"
+    },
+    {
+      "name": "fastapi",
+      "type": "dir"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "scripts",
+      "type": "dir"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    },
+    {
+      "name": "uv.lock",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "actions.lock",
+      "type": "file"
+    },
+    {
+      "name": "add-to-project.yml",
+      "type": "file"
+    },
+    {
+      "name": "build-docs.yml",
+      "type": "file"
+    },
+    {
+      "name": "bump-pre-commit-hooks.yml",
+      "type": "file"
+    },
+    {
+      "name": "create-draft-release.yml",
+      "type": "file"
+    },
+    {
+      "name": "deploy-docs.yml",
+      "type": "file"
+    },
+    {
+      "name": "detect-conflicts.yml",
+      "type": "file"
+    },
+    {
+      "name": "guard-dependencies.yml",
+      "type": "file"
+    },
+    {
+      "name": "issue-manager.yml",
+      "type": "file"
+    },
+    {
+      "name": "pre-commit.yml",
+      "type": "file"
+    },
+    {
+      "name": "prepare-release.yml",
+      "type": "file"
+    },
+    {
+      "name": "publish.yml",
+      "type": "file"
+    },
+    {
+      "name": "smokeshow.yml",
+      "type": "file"
+    },
+    {
+      "name": "sponsors.yml",
+      "type": "file"
+    },
+    {
+      "name": "test-redistribute.yml",
+      "type": "file"
+    },
+    {
+      "name": "test.yml",
+      "type": "file"
+    },
+    {
+      "name": "topic-repos.yml",
+      "type": "file"
+    },
+    {
+      "name": "translate.yml",
+      "type": "file"
+    },
+    {
+      "name": "zizmor.yml",
+      "type": "file"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "profile": "library",
+  "note": "Labels are the author's judgement, not ground truth. See evals/README.md.",
+  "repos": {
+    "psf/requests": "mature",
+    "pallets/flask": "mature",
+    "pallets/click": "mature",
+    "fastapi/fastapi": "mature",
+    "encode/httpx": "mature",
+    "pydantic/pydantic": "mature",
+    "pytest-dev/pytest": "mature",
+    "sqlalchemy/sqlalchemy": "mature",
+    "octocat/Hello-World": "toy",
+    "octocat/Spoon-Knife": "toy",
+    "vishnuatgit/CLI_Task_Tracker": "toy",
+    "vishnuatgit/LibMS": "toy",
+    "vishnuatgit/carbon-footprint-tracker": "toy"
+  }
+}

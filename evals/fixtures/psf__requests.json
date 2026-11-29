@@ -1,0 +1,137 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "Makefile": 2527,
+    "Python": 390104
+  },
+  "metadata": {
+    "forks_count": 10901,
+    "full_name": "psf/requests",
+    "open_issues_count": 258,
+    "pushed_at": "2026-11-02T16:55:12Z",
+    "size": 13640,
+    "stargazers_count": 54804
+  },
+  "recent_commit_count": 0,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".coveragerc",
+      "type": "file"
+    },
+    {
+      "name": ".git-blame-ignore-revs",
+      "type": "file"
+    },
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": ".pre-commit-config.yaml",
+      "type": "file"
+    },
+    {
+      "name": ".readthedocs.yaml",
+      "type": "file"
+    },
+    {
+      "name": "AUTHORS.rst",
+      "type": "file"
+    },
+    {
+      "name": "HISTORY.md",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "MANIFEST.in",
+      "type": "file"
+    },
+    {
+      "name": "Makefile",
+      "type": "file"
+    },
+    {
+      "name": "NOTICE",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "docs",
+      "type": "dir"
+    },
+    {
+      "name": "ext",
+      "type": "dir"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "requirements-dev.txt",
+      "type": "file"
+    },
+    {
+      "name": "setup.py",
+      "type": "file"
+    },
+    {
+      "name": "src",
+      "type": "dir"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    },
+    {
+      "name": "tox.ini",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "close-issues.yml",
+      "type": "file"
+    },
+    {
+      "name": "codeql-analysis.yml",
+      "type": "file"
+    },
+    {
+      "name": "lint.yml",
+      "type": "file"
+    },
+    {
+      "name": "lock-issues.yml",
+      "type": "file"
+    },
+    {
+      "name": "publish.yml",
+      "type": "file"
+    },
+    {
+      "name": "run-tests.yml",
+      "type": "file"
+    },
+    {
+      "name": "typecheck.yml",
+      "type": "file"
+    },
+    {
+      "name": "zizmor.yml",
+      "type": "file"
+    }
+  ]
+}
