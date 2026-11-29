@@ -1,0 +1,105 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "Python": 976389,
+    "Shell": 165
+  },
+  "metadata": {
+    "forks_count": 2966,
+    "full_name": "pallets/click",
+    "open_issues_count": 83,
+    "pushed_at": "2026-11-16T17:03:40Z",
+    "size": 5573,
+    "stargazers_count": 17852
+  },
+  "recent_commit_count": 32,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".devcontainer",
+      "type": "dir"
+    },
+    {
+      "name": ".editorconfig",
+      "type": "file"
+    },
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": ".pre-commit-config.yaml",
+      "type": "file"
+    },
+    {
+      "name": ".readthedocs.yaml",
+      "type": "file"
+    },
+    {
+      "name": "CHANGES.md",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE.txt",
+      "type": "file"
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "docs",
+      "type": "dir"
+    },
+    {
+      "name": "examples",
+      "type": "dir"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "src",
+      "type": "dir"
+    },
+    {
+      "name": "tests",
+      "type": "dir"
+    },
+    {
+      "name": "uv.lock",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "lock.yaml",
+      "type": "file"
+    },
+    {
+      "name": "nightly.yaml",
+      "type": "file"
+    },
+    {
+      "name": "pre-commit.yaml",
+      "type": "file"
+    },
+    {
+      "name": "publish.yaml",
+      "type": "file"
+    },
+    {
+      "name": "tests.yaml",
+      "type": "file"
+    },
+    {
+      "name": "zizmor.yaml",
+      "type": "file"
+    }
+  ]
+}

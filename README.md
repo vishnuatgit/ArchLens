@@ -202,6 +202,47 @@ black --check app tests
 
 Unit tests cover the scorer, the dependency parsers and OSV lookup (with a faked OSV), `action.yml`, the scoring page generator (it runs the real scorer against the page's numbers), the report evidence (it runs the real scorer over about 900 generated repositories and checks every dimension adds up), the fix plan, the progress events, cancelling the other GitHub calls when one fails, the charts, the badge, the Markdown export, the GitHub client, the rate limiter (including refunds) and the CLI. Integration tests drive every page and API endpoint, including the progress stream, renamed repositories, the "Analyze again" hand-off and the error states, through FastAPI's `TestClient` with GitHub mocked, so the suite needs no network.
 
+## Evaluation
+
+Do the scores separate mature projects from toy ones? ArchLens scores 13 recorded repositories offline: 8 mature Python libraries and 5 minimal repositories (GitHub's two demo repositories and three of my own early projects), all with the `library` profile. The GitHub responses were recorded once on 2026-11-29 and replayed from `evals/fixtures/`, so the result is the same on every run and needs no network or token.
+
+```bash
+python -m evals.evaluate
+```
+
+```text
+Profile: library   Recorded: 2026-11-29T09:10:37Z
+
+repo                                     label   total       docs  activity       org community     maint  security   quality
+pytest-dev/pytest                        mature     86         15        15        15        15        11         6         9
+pallets/click                            mature     83         15        15        15        15        11         3         9
+pallets/flask                            mature     81         15        11        15        15        13         3         9
+sqlalchemy/sqlalchemy                    mature     81         15        15        15        15         9         3         9
+pydantic/pydantic                        mature     77         15        15        10        15         7         6         9
+fastapi/fastapi                          mature     76         15        15        10        15         9         3         9
+psf/requests                             mature     75         15         7        15        15        11         3         9
+encode/httpx                             mature     74         15        11        10        15        11         7         5
+vishnuatgit/CLI_Task_Tracker             toy        56         11         7        15         0        15         3         5
+vishnuatgit/carbon-footprint-tracker     toy        52         15         4        15         0        15         3         0
+vishnuatgit/LibMS                        toy        49         11         4        10         0        15         9         0
+octocat/Hello-World                      toy        24          7         0         0        13         4         0         0
+octocat/Spoon-Knife                      toy        21          7         0         0        10         4         0         0
+
+Mean total, mature: 79.1    toy: 40.4
+Mature/toy pairs ranked correctly: 1.000 of 40 pairs (ROC AUC)
+Smallest mature total minus largest toy total: +18 points
+```
+
+CI fails if any toy repository outranks a mature one (AUC below 1.0) or the margin drops below 10 points (`tests/unit/test_scoring_eval.py`). The thresholds come from the result above.
+
+Limitations:
+
+- **Small sample.** 13 repositories, 40 mature/toy pairs. A perfect separation on this set says little about borderline repositories, which are the interesting cases.
+- **The labels are my judgement.** I picked them by hand; "mature" and "toy" are not measured quantities. Three of the toy repositories are my own.
+- **It checks the ends, not the middle.** It shows the scorer ranks obvious extremes correctly, not that a 72 is better than a 68.
+- **Heuristics.** The scorer rewards files and metadata that exist, so it can be satisfied by a repository that adds the files without the substance. This evaluation cannot detect that.
+- **A snapshot.** The fixtures are from one day and the repositories keep changing. Re-recording changes the numbers (see `evals/README.md`).
+
 ## Performance
 
 Measured with [Locust](https://locust.io) against a local server that serves stored reports only, so no request reaches GitHub (the server log confirmed no analysis ran and no call to `api.github.com` was made). These are numbers from one laptop, not a promise about Render's free instance, which has less CPU and sleeps when idle.
@@ -341,6 +382,7 @@ ArchLens/
 │   ├── unit/                   # Scorer, scoring guide, evidence, charts, badge, export, GitHub client, rate limiter
 │   ├── integration/            # Every page, API endpoint and user flow, including the progress stream, GitHub mocked
 │   └── load/                   # Locust load test and its seeding script
+├── evals/                      # Offline scoring evaluation: recorded GitHub fixtures, labels, replay, metrics
 ├── docker-compose.yml          # Local PostgreSQL
 ├── Dockerfile                  # Multi-stage image, non-root user, health check
 └── render.yaml                 # Render Blueprint

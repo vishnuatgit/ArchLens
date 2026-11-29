@@ -1,0 +1,169 @@
+{
+  "contributor_count": 100,
+  "languages": {
+    "Gherkin": 192,
+    "Python": 3972557
+  },
+  "metadata": {
+    "forks_count": 3845,
+    "full_name": "pytest-dev/pytest",
+    "open_issues_count": 950,
+    "pushed_at": "2026-11-29T08:09:17Z",
+    "size": 43115,
+    "stargazers_count": 14796
+  },
+  "recent_commit_count": 75,
+  "recorded_at": "2026-11-29T09:10:37Z",
+  "root_contents": [
+    {
+      "name": ".git-blame-ignore-revs",
+      "type": "file"
+    },
+    {
+      "name": ".git_archival.txt",
+      "type": "file"
+    },
+    {
+      "name": ".gitattributes",
+      "type": "file"
+    },
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file"
+    },
+    {
+      "name": ".mailmap",
+      "type": "file"
+    },
+    {
+      "name": ".pre-commit-config.yaml",
+      "type": "file"
+    },
+    {
+      "name": ".readthedocs.yaml",
+      "type": "file"
+    },
+    {
+      "name": "AUTHORS",
+      "type": "file"
+    },
+    {
+      "name": "CHANGELOG.rst",
+      "type": "file"
+    },
+    {
+      "name": "CITATION",
+      "type": "file"
+    },
+    {
+      "name": "CODE_OF_CONDUCT.md",
+      "type": "file"
+    },
+    {
+      "name": "CONTRIBUTING.rst",
+      "type": "file"
+    },
+    {
+      "name": "LICENSE",
+      "type": "file"
+    },
+    {
+      "name": "MANIFEST.in",
+      "type": "file"
+    },
+    {
+      "name": "OPENCOLLECTIVE.rst",
+      "type": "file"
+    },
+    {
+      "name": "README.rst",
+      "type": "file"
+    },
+    {
+      "name": "RELEASING.rst",
+      "type": "file"
+    },
+    {
+      "name": "SECURITY.md",
+      "type": "file"
+    },
+    {
+      "name": "TIDELIFT.rst",
+      "type": "file"
+    },
+    {
+      "name": "bench",
+      "type": "dir"
+    },
+    {
+      "name": "changelog",
+      "type": "dir"
+    },
+    {
+      "name": "codecov.yml",
+      "type": "file"
+    },
+    {
+      "name": "doc",
+      "type": "dir"
+    },
+    {
+      "name": "extra",
+      "type": "dir"
+    },
+    {
+      "name": "pyproject.toml",
+      "type": "file"
+    },
+    {
+      "name": "scripts",
+      "type": "dir"
+    },
+    {
+      "name": "src",
+      "type": "dir"
+    },
+    {
+      "name": "testing",
+      "type": "dir"
+    },
+    {
+      "name": "tox.ini",
+      "type": "file"
+    },
+    {
+      "name": "uv.lock",
+      "type": "file"
+    }
+  ],
+  "workflow_contents": [
+    {
+      "name": "deploy.yml",
+      "type": "file"
+    },
+    {
+      "name": "doc-check-links.yml",
+      "type": "file"
+    },
+    {
+      "name": "prepare-release-pr.yml",
+      "type": "file"
+    },
+    {
+      "name": "stale.yml",
+      "type": "file"
+    },
+    {
+      "name": "test.yml",
+      "type": "file"
+    },
+    {
+      "name": "update-plugin-list.yml",
+      "type": "file"
+    }
+  ]
+}
