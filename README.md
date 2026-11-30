@@ -6,6 +6,7 @@ A FastAPI web app, REST API and CLI. It reads a repository's metadata and depend
 
 [![CI](https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml/badge.svg)](https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/archlens-cli)](https://pypi.org/project/archlens-cli/)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-ArchLens%20health%20check-blue?logo=github)](https://github.com/marketplace/actions/archlens-health-check)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vishnuatgit/ArchLens/badge)](https://scorecard.dev/viewer/?uri=github.com/vishnuatgit/ArchLens)
@@ -211,7 +212,7 @@ jobs:
 | `github-token` | `github.token` | token used to read repository metadata |
 | `python-version` | `3.11` | Python used to run ArchLens |
 
-Versions: `@v1` is a moving tag that always points at the newest 1.x release (the release workflow moves it); pin an exact tag such as `@v1.1.1`, or a commit SHA, if you want fixed behaviour. Marketplace listing: see [docs/releasing.md](docs/releasing.md).
+Versions: `@v1` is a moving tag that always points at the newest 1.x release (the release workflow moves it); pin an exact tag such as `@v1.1.1`, or a commit SHA, if you want fixed behaviour. Listed on the GitHub Marketplace as [ArchLens health check](https://github.com/marketplace/actions/archlens-health-check).
 
 Outputs: `score`, `grade`, and `vulnerabilities` (known vulnerabilities in pinned dependencies; empty when they could not be checked). Notes: use an Ubuntu runner; pull requests from forks get a read-only token, so the comment is skipped with a warning and the rest still works; the score describes the repository's metadata, not the pull request's diff. This repository runs the action on itself weekly and on demand (`.github/workflows/archlens-health.yml`). Details in [docs/walkthroughs/02-github-action.md](docs/walkthroughs/02-github-action.md).
 
