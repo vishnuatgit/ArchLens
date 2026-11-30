@@ -7,7 +7,7 @@ pydantic==2.14.4
 pydantic-settings==2.16.3
 sqlalchemy==2.1.9
 jinja2==3.1.6
-httpx==0.28.1
+httpx==0.29.0
 python-dotenv==1.2.4
 python-multipart==0.0.34
 alembic==1.20.1
