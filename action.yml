@@ -1,7 +1,8 @@
 name: ArchLens health check
+# GitHub Marketplace allows at most 125 characters here (tests/unit/test_action.py checks it).
 description: >-
-  Score a GitHub repository's engineering health (0-100), write the report to the job summary,
-  optionally fail below a minimum score, and optionally keep one pull-request comment up to date.
+  Score a repository's engineering health (0-100) in CI: job-summary report, optional
+  minimum-score gate and PR comment.
 author: vishnuatgit
 branding:
   icon: activity

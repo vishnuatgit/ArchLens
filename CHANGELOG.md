@@ -4,6 +4,21 @@ All notable changes to the ArchLens project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-30
+
+### Security
+- **Log injection (CWE-117):** visitor-supplied values (repository URLs, slugs, error messages) are escaped and length-capped by `app/log_safety.clean()` before they are written to the logs, so they cannot forge extra log lines. Clears the CodeQL `py/log-injection` alerts.
+- The Docker base image is pinned by digest (`python:3.11-slim@sha256:…`); Dependabot refreshes the digest weekly.
+- The inline-script check in `tests/integration/test_security_headers.py` uses `html.parser` instead of a regex (CodeQL `py/bad-tag-filter`).
+
+### Changed
+- `action.yml` description shortened to fit the GitHub Marketplace's 125-character limit (a test enforces it), so the Action can be listed.
+- Dependency updates: sqlalchemy 2.1.9, uvicorn 0.54.0, typer 0.29.3, pydantic 2.14.4, pydantic-settings 2.16.3, python-multipart 0.0.34, python-dotenv 1.2.4; pytest 9.2.0 and pyyaml 6.0.4 (dev).
+
+## [1.1.0] - 2026-11-29
+
+First release on PyPI (`archlens-cli`), published by the release workflow through Trusted Publishing.
+
 ### Added
 - **Supply-chain and code-security hardening:** every GitHub Action is pinned to a full commit SHA; checkouts no longer keep the token; every workflow starts with no permissions and jobs ask only for what they need; new CodeQL, dependency review and OpenSSF Scorecard workflows; the release workflow attests SLSA build provenance for the sdist and wheel, pins `build` and `twine`, and publishes and moves the `v1` tag (through the REST API, with no checkout) only for the right tags; `action.yml` validates its inputs, uses `set -euo pipefail` and installs exact pinned wheels only; static-analysis (bandit, semgrep) review of `app/` and `scripts/`; guard tests (`tests/unit/test_supply_chain.py`); SECURITY.md rewritten (private vulnerability reporting, scope, how releases are built) and release verification steps in `docs/releasing.md`.
 - **Scoring evaluation:** `evals/` scores 13 recorded repositories (8 mature Python libraries, 5 toy repositories) offline from committed GitHub fixtures and reports the mature/toy separation; a unit test gates CI on it. See the README's Evaluation section.

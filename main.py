@@ -49,7 +49,7 @@ app = FastAPI(
         "Scores the engineering health of public GitHub repositories from 0 to 100 "
         "using public metadata. Web pages, this REST API and a CLI share one service layer."
     ),
-    version="1.1.0",
+    version="1.1.1",
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,
@@ -142,5 +142,5 @@ def health_check():
     return {
         "status": "healthy",
         "app": "ArchLens",
-        "version": "1.1.0",
+        "version": "1.1.1",
     }

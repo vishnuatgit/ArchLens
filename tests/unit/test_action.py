@@ -16,6 +16,8 @@ STEPS = ACTION["runs"]["steps"]
 def test_action_is_a_composite_with_the_documented_inputs_and_outputs():
     assert ACTION["runs"]["using"] == "composite"
     assert ACTION["name"] and ACTION["description"]
+    # The GitHub Marketplace rejects a longer description.
+    assert len(ACTION["description"]) < 125
     assert set(ACTION["inputs"]) == {
         "repository",
         "profile",

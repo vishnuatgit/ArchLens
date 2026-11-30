@@ -365,4 +365,4 @@ def list_analyses(
 )
 async def api_health_check():
     """Health check endpoint for API consumers."""
-    return {"status": "healthy", "service": "ArchLens REST API", "version": "1.1.0"}
+    return {"status": "healthy", "service": "ArchLens REST API", "version": "1.1.1"}
