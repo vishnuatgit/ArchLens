@@ -13,3 +13,4 @@ python-multipart==0.0.34
 alembic==1.20.1
 typer==0.29.3
 rich==15.0.0
+psycopg[binary]==3.3.9
