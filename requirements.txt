@@ -1,7 +1,7 @@
 # Runtime dependencies (installed in the Docker image), pinned to exact versions so every build
 # installs the same code and ArchLens can check them against OSV.dev like any other repository.
 # Development and CI tools live in requirements-dev.txt.
-fastapi==0.165.0
+fastapi==0.165.1
 uvicorn==0.54.0
 pydantic==2.14.4
 pydantic-settings==2.16.3
