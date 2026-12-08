@@ -7,7 +7,7 @@ ArchLens scores a public GitHub repository's engineering health out of 100 and l
 - **Problem and users.** Checking a repository by hand takes about ten minutes of clicking. ArchLens runs the checklist in one request ([README](../README.md)). Users are people judging a public repository, and maintainers who want a fix list.
 - **Functional scope.** Seven scored dimensions, grades A+ to F, evidence per check, a fix list with points, dependency and vulnerability listing, compare, history, Markdown export, README badge, REST API, CLI and a GitHub Action (README, Features).
 - **Non-functional.** Runs on a free host, with request reuse (one hour) and a per-visitor limit of 5 analyses per 10 minutes. Scores stay comparable over time (the dependency scan does not change the score). Every published number is measured with its method stated ([roadmap](roadmap.md)).
-- **Out of scope.** The README's Limitations section lists them: no source-file reading, no test runs, no coverage measurement, a single instance, and ephemeral demo storage. The [roadmap](roadmap.md) records ideas considered and not built: an organisation dashboard, AI suggestions, Redis, and per-pull-request scoring.
+- **Out of scope.** The README's Limitations section lists them: no source-file reading, no test runs, no coverage measurement, a single instance, and storage that resets on a free host without a managed database. The [roadmap](roadmap.md) records ideas considered and not built: an organisation dashboard, AI suggestions, Redis, and per-pull-request scoring.
 - **Prioritisation.** The roadmap records the decision to build three features and in what order (pull requests 8 to 10).
 
 ## 2. Design
@@ -50,8 +50,8 @@ Not tested: there is no user acceptance testing (UAT), and no browser-driven tes
 ## 5. Deployment
 
 - **Build.** A multi-stage [Dockerfile](../Dockerfile) builds wheels, then a slim image runs as a non-root user with a health check. It runs `alembic upgrade head`, then uvicorn.
-- **Hosting.** [render.yaml](../render.yaml): a free Docker web service in Singapore, `healthCheckPath: /health`, `autoDeployTrigger: checksPass`. Render deploys each commit to `main` after its GitHub checks pass.
-- **Environments.** One: the production demo at [archlens-xhxr.onrender.com](https://archlens-xhxr.onrender.com). There is no staging or UAT environment. The demo's SQLite database resets on restart.
+- **Hosting.** [render.yaml](../render.yaml): a free Docker web service in Singapore, `healthCheckPath: /health`, `autoDeployTrigger: checksPass`. Render deploys each commit to `main` after its GitHub checks pass. CI's `deploy` job also calls the service's Render deploy hook (a repository secret) once every check on `main` has passed, because the automatic trigger did not always fire.
+- **Environments.** One: the production demo at [archlens-xhxr.onrender.com](https://archlens-xhxr.onrender.com). There is no staging or UAT environment. Since 2026-12-04 the demo keeps its reports in a free hosted PostgreSQL database (Neon), so they survive restarts and redeploys: a report saved before a redeploy and a cold start was still there afterwards.
 
 ```mermaid
 flowchart LR
@@ -79,6 +79,6 @@ flowchart LR
 - **No browser tests.** Next step: add a small Playwright smoke test for the analyze flow.
 - **No staging environment.** Merges to `main` deploy to the only environment. Next step: add a second Render service or preview deploys for pull requests.
 - **Single author, no peer review.** The repository does not record a review by another person. Next step: ask a reviewer for a pass on the next pull request.
-- **Early work on `main` directly.** Branch protection is not visible in the repo. Next step: require pull requests and passing checks on `main`.
+- **Early work on `main` directly.** Fixed on 2026-11-29: a ruleset now requires a pull request and passing checks on `main`, and blocks force-pushes and deletion.
 - **No coverage threshold.** Next step: set `--cov-fail-under`.
-- **Demo data is ephemeral.** Next step: point `DATABASE_URL` at a managed database if history should persist.
+- **Demo data was ephemeral.** Fixed on 2026-12-04: `DATABASE_URL` points at a free Neon PostgreSQL database.
