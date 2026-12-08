@@ -22,7 +22,7 @@ A FastAPI web app, REST API and CLI. It reads a repository's metadata and depend
 
 Checking a repository by hand (license? tests? CI? recent commits? open issues?) means ten minutes of clicking around. ArchLens runs that checklist in one request, shows the evidence behind every point, and turns what is missing into a prioritised list of fixes.
 
-It is built to run on a free host such as Render's free tier, where the first visit after a quiet spell is slow while the service wakes up and the database resets when the service restarts. Three example reports (`psf/requests`, `pallets/flask` and this repository) are then loaded again, labelled with the date they were captured, so the site is never empty.
+It is built to run on a free host such as Render's free tier, where the first visit after a quiet spell is slow while the service wakes up. The live demo keeps its reports in a free hosted PostgreSQL database (Neon), so they survive restarts and redeploys; on SQLite alone the database resets when the service restarts. Three example reports (`psf/requests`, `pallets/flask` and this repository) are loaded into an empty database, labelled with the date they were captured, so the site is never empty.
 
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
     L --> F["Fetch repo metadata<br/>6 read-only GitHub API calls, run concurrently"]
     F --> D["Read root dependency files, check pinned<br/>versions on OSV.dev (never fails the analysis)"]
     D --> S["Check 7 dimensions, then score and grade<br/>(MetricsService, rules as constants)"]
-    S --> DB[("SQLite")]
+    S --> DB[("SQLite or PostgreSQL")]
     DB --> R
     R --> N["Evidence per check, fixes with points,<br/>Markdown export, README badge, compare"]
     F -. progress events .-> UI["Home page pipeline<br/>(POST /api/v1/analyze/stream)"]
@@ -153,6 +153,7 @@ archlens analyze psf/requests --format markdown --output-dir out/   # also write
 | `ANALYSIS_RATE_LIMIT` | `5` | New analyses each client (by IP) may start per window (`0` disables) |
 | `ANALYSIS_RATE_WINDOW_SECONDS` | `600` | Length of that rate-limit window |
 | `SEED_EXAMPLES` | `true` | Load the example reports into an empty database on startup |
+| `ARCHLENS_TRUSTED_PROXIES` | `1` | Proxies in front of the app that append to `X-Forwarded-For`; the rate limiter uses the address the outermost of them added (`0` uses the socket address) |
 
 Copy `.env.example` to `.env` to set these locally. `python scripts/build_examples.py` regenerates the bundled example reports from live analyses.
 
@@ -315,6 +316,7 @@ What it found: the first attempt at 50 users stalled requests for 30 seconds and
 | Variable | Set by | Notes |
 | :--- | :--- | :--- |
 | `GITHUB_TOKEN` | You, in the Render dashboard (`sync: false`) | Raises the GitHub limit from 60 to 5,000 requests per hour |
+| `DATABASE_URL` | You, in the Render dashboard (optional) | A managed PostgreSQL connection string, so reports survive restarts. The live demo uses a free Neon database. Unset, the container's SQLite is used |
 | `LOG_LEVEL` | `render.yaml` | `INFO` |
 | `FORWARDED_ALLOW_IPS` | `render.yaml` | `*`: trust Render's proxy headers so share links and badge snippets use `https://` |
 | `PORT` | Render | Read by the container's start command |
@@ -323,8 +325,8 @@ The other settings in [Configuration](#configuration) keep their defaults unless
 
 Free-tier caveats:
 - The service sleeps after 15 minutes without traffic, so the first request after a pause is slow.
-- SQLite lives on the container's ephemeral disk, so analysis history resets on every redeploy or restart; the example reports are then loaded again. Use a managed database through `DATABASE_URL` if you need history to persist.
-- The per-visitor limit is kept in memory, so it resets on restart, and it trusts the first `X-Forwarded-For` address, which a determined client can forge. The GitHub token's quota and the one-hour reuse window are the backstop.
+- SQLite lives on the container's ephemeral disk, so analysis history resets on every redeploy or restart; the example reports are then loaded again. Use a managed database through `DATABASE_URL` if you need history to persist; the live demo does this with a free Neon PostgreSQL database.
+- The per-visitor limit is kept in memory, so it resets on restart. It uses the address Render's proxy appended to `X-Forwarded-For` (`ARCHLENS_TRUSTED_PROXIES`), so a client cannot dodge it by sending a forged header. The GitHub token's quota and the one-hour reuse window are the backstop.
 
 To run the same image elsewhere:
 
@@ -422,7 +424,7 @@ ArchLens/
 - **Capped counts.** Contributors and recent commits come from one page of GitHub results, so they stop at 100 and show as "100+".
 - **Single instance.** The rate limiter lives in memory and resets on restart.
 - **Renames are learned.** An old repository name finds the new name's reports only after it has been analyzed once under the old name.
-- **Ephemeral demo storage.** On the free host, reports other than the bundled examples (and the badges that point at them) disappear when the service restarts, until someone analyzes the repository again.
+- **Storage on a free host.** On SQLite alone, reports other than the bundled examples (and the badges that point at them) disappear when the service restarts, until someone analyzes the repository again. The live demo avoids this with a hosted PostgreSQL database.
 
 ## Security
 
