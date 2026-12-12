@@ -26,15 +26,15 @@ ArchLens scores a public GitHub repository's engineering health out of 100 and l
 
 ## 4. Testing
 
-`python -m pytest --collect-only -q` in the repo's `.venv` collected 525 tests (30 Nov 2026). CI runs them ([ci.yml](../.github/workflows/ci.yml)).
+`python -m pytest --collect-only -q` in the repo's `.venv` collected 526 tests (12 Dec 2026). CI runs them ([ci.yml](../.github/workflows/ci.yml)).
 
 | Level | What it covers | Where | Count |
 | :--- | :--- | :--- | --: |
 | Unit | Scorer, scoring guide, evidence, dependency parsers, GitHub client, rate limiter, client address, input hardening, log safety, CLI, packaging, badge, export, `action.yml`, supply-chain guards, scan scripts, migrations | [tests/unit](../tests/unit) (23 files) | 353 |
-| Integration | Every page and API route, user flows, progress stream, output escaping, log injection, with GitHub mocked | [tests/integration](../tests/integration) (10 files) | 172 |
-| of which DB portability and end-to-end | Database portability (12), dependency end-to-end through the API (7) | `test_database_portability.py`, `test_dependencies_e2e.py` | 19, counted in the 172 |
+| Integration | Every page and API route, user flows, progress stream, output escaping, log injection, with GitHub mocked | [tests/integration](../tests/integration) (10 files) | 173 |
+| of which DB portability and end-to-end | Database portability (12), dependency end-to-end through the API (7) | `test_database_portability.py`, `test_dependencies_e2e.py` | 19, counted in the 173 |
 | of which the scoring evaluation | 13 recorded repositories replayed offline; fails if any toy repository outranks a mature one or the margin drops below 10 points ([evals](../evals)) | `test_scoring_eval.py` | 4, counted in the 184 |
-| of which security headers | CSP, nosniff, Referrer-Policy and HSTS on pages, API, static and error responses | `test_security_headers.py` | 11, counted in the 172 |
+| of which security headers | CSP, nosniff, Referrer-Policy, HSTS, framing and cross-origin policies on pages, API, static and error responses | `test_security_headers.py` | 12, counted in the 173 |
 | of which security hardening | Unicode and URL input hardening (107), client address behind proxies (14), log safety (6 + 1), output escaping (8), supply-chain guards for the workflows and the Action (33) | `test_input_hardening.py`, `test_client_ip.py`, `test_log_safety.py`, `test_log_injection.py`, `test_output_escaping.py`, `test_supply_chain.py` | 169, across both levels |
 | PostgreSQL run | Same suite on PostgreSQL 16, plus migrations up, down, up | `test-postgres` job in CI | CI only |
 | Coverage | `pytest --cov=app`, printed per run; no minimum is set | `test` job (Python 3.11 and 3.12) | CI only |

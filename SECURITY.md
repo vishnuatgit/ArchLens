@@ -44,6 +44,8 @@ and findings that need a compromised maintainer account or runner.
 - **Pinned actions:** every GitHub Action in every workflow and in `action.yml` is pinned to a
   full commit SHA; Dependabot proposes updates. A unit test (`tests/unit/test_supply_chain.py`)
   fails if one is not pinned.
+- **Hash-locked dependencies:** `requirements*.txt` lock every package by hash, so the Docker image and
+  CI refuse a file that was swapped or tampered with. Edit the `.in` files, then regenerate.
 - **Least privilege:** workflows start with no permissions and each job asks only for what it
   needs; checkouts do not keep the token on disk.
 - **Checks:** CodeQL, dependency review on pull requests, `pip-audit` on the pinned runtime
