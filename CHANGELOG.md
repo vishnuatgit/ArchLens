@@ -4,6 +4,11 @@ All notable changes to the ArchLens project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-12
+
+### Docs
+- README links are absolute, so the images and links render on the PyPI project page.
+
 ### Security
 - **More security headers:** `X-Frame-Options`, `Permissions-Policy`, and same-origin opener and resource policies on every response; HSTS covers subdomains. README badges and `/health` stay loadable from other sites.
 - **Hash-locked dependencies:** `requirements.in` lists the packages and `requirements.txt` locks every one, including indirect ones, by hash. The Docker image and CI refuse any file that doesn't match.
