@@ -1,0 +1,16 @@
+# Runtime dependencies (installed in the Docker image), pinned to exact versions so every build
+# installs the same code and ArchLens can check them against OSV.dev like any other repository.
+# Development and CI tools live in requirements-dev.txt.
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+jinja2==3.1.6
+httpx==0.29.0
+python-dotenv==1.2.4
+python-multipart==0.0.34
+alembic==1.20.1
+typer==0.29.3
+rich==15.0.0
+psycopg[binary]==3.3.10

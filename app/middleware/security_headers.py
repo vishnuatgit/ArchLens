@@ -39,7 +39,14 @@ DOCS_CSP = "; ".join(
 )
 DOCS_PATHS = ("/docs", "/redoc")
 
-HSTS = "max-age=31536000"
+HSTS = "max-age=31536000; includeSubDomains"
+PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+
+def _resource_policy(path: str) -> str:
+    """Which sites may load a response: README badges and the health check are public on purpose."""
+    public = path == "/health" or path.startswith("/badge/")
+    return "cross-origin" if public else "same-origin"
 
 
 def _is_https(scope: Scope) -> bool:
@@ -71,6 +78,11 @@ class SecurityHeadersMiddleware:
                 headers["Content-Security-Policy"] = csp
                 headers["X-Content-Type-Options"] = "nosniff"
                 headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+                headers["X-Frame-Options"] = "DENY"
+                headers["Permissions-Policy"] = PERMISSIONS_POLICY
+                headers["Cross-Origin-Opener-Policy"] = "same-origin"
+                headers["Cross-Origin-Resource-Policy"] = _resource_policy(path)
+                headers["X-Permitted-Cross-Domain-Policies"] = "none"
                 if https:
                     headers["Strict-Transport-Security"] = HSTS
             await send(message)

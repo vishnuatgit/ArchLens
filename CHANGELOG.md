@@ -4,6 +4,13 @@ All notable changes to the ArchLens project will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- **More security headers:** `X-Frame-Options`, `Permissions-Policy`, and same-origin opener and resource policies on every response; HSTS covers subdomains. README badges and `/health` stay loadable from other sites.
+- **Hash-locked dependencies:** `requirements.in` lists the packages and `requirements.txt` locks every one, including indirect ones, by hash. The Docker image and CI refuse any file that doesn't match.
+
+### Changed
+- Dependency updates: fastapi 0.168.0, uvicorn 0.56.0, sqlalchemy 2.1.10, pydantic-settings 2.16.4, psycopg 3.3.10; ruff 0.17.7, black 26.12.0 and locust 2.48.0 (dev).
+
 ## [1.1.1] - 2026-11-30
 
 ### Security

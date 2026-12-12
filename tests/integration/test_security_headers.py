@@ -37,6 +37,20 @@ def test_headers_on_every_response(path):
     assert response.headers["Content-Security-Policy"] == CSP
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["Cross-Origin-Opener-Policy"] == "same-origin"
+    assert response.headers["X-Permitted-Cross-Domain-Policies"] == "none"
+    assert "camera=()" in response.headers["Permissions-Policy"]
+
+
+def test_only_badges_and_the_health_check_load_on_other_sites():
+    def policy(path):
+        return client.get(path).headers["Cross-Origin-Resource-Policy"]
+
+    assert policy("/health") == "cross-origin"
+    assert policy("/badge/acme/widget.svg") == "cross-origin"
+    for path in ("/", "/healthy", "/api/v1/analyses/999999", "/static/js/site.js"):
+        assert policy(path) == "same-origin", path
 
 
 def test_csp_blocks_framing_and_inline_scripts():
@@ -99,9 +113,9 @@ def test_script_audit_catches_what_the_old_regex_missed():
 def test_hsts_only_over_https():
     assert "Strict-Transport-Security" not in client.get("/health").headers
     proxied = client.get("/health", headers={"X-Forwarded-Proto": "https"})
-    assert proxied.headers["Strict-Transport-Security"] == "max-age=31536000"
+    assert proxied.headers["Strict-Transport-Security"] == "max-age=31536000; includeSubDomains"
     direct = TestClient(app, base_url="https://testserver").get("/health")
-    assert direct.headers["Strict-Transport-Security"] == "max-age=31536000"
+    assert direct.headers["Strict-Transport-Security"] == "max-age=31536000; includeSubDomains"
     plain = client.get("/health", headers={"X-Forwarded-Proto": "http"})
     assert "Strict-Transport-Security" not in plain.headers
 

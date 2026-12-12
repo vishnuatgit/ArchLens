@@ -4,7 +4,7 @@ FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f44
 
 WORKDIR /build
 COPY requirements.txt .
-RUN pip wheel --no-cache-dir --wheel-dir /build/wheels -r requirements.txt
+RUN pip wheel --require-hashes --no-cache-dir --wheel-dir /build/wheels -r requirements.txt
 
 # Stage 2: slim runtime image
 FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34

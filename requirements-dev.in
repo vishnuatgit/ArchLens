@@ -1,0 +1,11 @@
+# Development and CI dependencies: pip install -r requirements-dev.txt
+-r requirements.in
+pytest==9.2.0
+pytest-asyncio==1.5.0
+pytest-cov==7.1.0
+pytest-mock==3.17.0
+# Keep in sync with the lint job in .github/workflows/ci.yml
+ruff==0.17.7
+black==26.12.0
+pyyaml==6.0.4
+locust==2.48.0
