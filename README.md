@@ -8,16 +8,16 @@ A FastAPI web app, REST API and CLI. It reads a repository's metadata and depend
 [![PyPI](https://img.shields.io/pypi/v/archlens-cli)](https://pypi.org/project/archlens-cli/)
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-ArchLens%20health%20check-blue?logo=github)](https://github.com/marketplace/actions/archlens-health-check)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/vishnuatgit/ArchLens/blob/main/LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vishnuatgit/ArchLens/badge)](https://scorecard.dev/viewer/?uri=github.com/vishnuatgit/ArchLens)
 
-**Live demo:** [archlens-xhxr.onrender.com](https://archlens-xhxr.onrender.com) (free hosting: the first visit can take about a minute to wake it up) · REST API docs at `/docs` · [How it works](#how-it-works) · [Process flows](docs/process-flows.md)
+**Live demo:** [archlens-xhxr.onrender.com](https://archlens-xhxr.onrender.com) (free hosting: the first visit can take about a minute to wake it up) · REST API docs at `/docs` · [How it works](#how-it-works) · [Process flows](https://github.com/vishnuatgit/ArchLens/blob/main/docs/process-flows.md)
 
-![ArchLens report for pallets/werkzeug: a score gauge at 85 out of 100, grade A, an executive summary with 13 points within reach, and repository facts such as stars, last push and CI workflows](docs/screenshots/report.png)
+![ArchLens report for pallets/werkzeug: a score gauge at 85 out of 100, grade A, an executive summary with 13 points within reach, and repository facts such as stars, last push and CI workflows](https://raw.githubusercontent.com/vishnuatgit/ArchLens/main/docs/screenshots/report.png)
 
 <p>
-  <img src="docs/screenshots/home.png" alt="ArchLens home page: the analysis form, the How it works steps that light up during an analysis, and an example report" width="72%" />
-  <img src="docs/screenshots/report-mobile.png" alt="The same report on a phone, in the light theme" width="24%" />
+  <img src="https://raw.githubusercontent.com/vishnuatgit/ArchLens/main/docs/screenshots/home.png" alt="ArchLens home page: the analysis form, the How it works steps that light up during an analysis, and an example report" width="72%" />
+  <img src="https://raw.githubusercontent.com/vishnuatgit/ArchLens/main/docs/screenshots/report-mobile.png" alt="The same report on a phone, in the light theme" width="24%" />
 </p>
 
 Checking a repository by hand (license? tests? CI? recent commits? open issues?) means ten minutes of clicking around. ArchLens runs that checklist in one request, shows the evidence behind every point, and turns what is missing into a prioritised list of fixes.
@@ -67,7 +67,7 @@ flowchart TD
 3. **Score and grade.** Points add up to 100 and map to a grade (A+ is 95 and above, F is below 35) and a tier (Strong Codebase, Moderate Health, Needs Optimization).
 4. **Suggest next steps.** Each failed check adds a finding and, where there is an obvious fix, a recommendation. The report lines every finding up with its check and ranks the fixes by the points they add.
 
-`AnalysisService.run()` reports each step to a progress callback; `POST /api/v1/analyze/stream` forwards those events to the browser as newline-delimited JSON. Every user and system flow, with diagrams, files, functions and error paths, is described in **[docs/process-flows.md](docs/process-flows.md)**.
+`AnalysisService.run()` reports each step to a progress callback; `POST /api/v1/analyze/stream` forwards those events to the browser as newline-delimited JSON. Every user and system flow, with diagrams, files, functions and error paths, is described in **[docs/process-flows.md](https://github.com/vishnuatgit/ArchLens/blob/main/docs/process-flows.md)**.
 
 ## Scan of 500 Python repositories
 
@@ -78,7 +78,7 @@ On 2026-11-29 ArchLens analysed the 500 most-starred public Python repositories 
 - Of the 151 repositories whose pinned dependencies could be checked against OSV.dev, 68 (45%) had at least one known advisory, 4,748 in total.
 - Stars and score are only weakly related (Spearman +0.08).
 
-These are popular projects and heuristic checks on metadata, so read it as a snapshot, not a ranking. Method, limitations, scripts and the CSV data: [docs/scan-2026-11/README.md](docs/scan-2026-11/README.md).
+These are popular projects and heuristic checks on metadata, so read it as a snapshot, not a ranking. Method, limitations, scripts and the CSV data: [docs/scan-2026-11/README.md](https://github.com/vishnuatgit/ArchLens/blob/main/docs/scan-2026-11/README.md).
 
 ## Tech stack
 
@@ -215,7 +215,7 @@ jobs:
 
 Versions: `@v1` is a moving tag that always points at the newest 1.x release (the release workflow moves it); pin an exact tag such as `@v1.1.1`, or a commit SHA, if you want fixed behaviour. Listed on the GitHub Marketplace as [ArchLens health check](https://github.com/marketplace/actions/archlens-health-check).
 
-Outputs: `score`, `grade`, and `vulnerabilities` (known vulnerabilities in pinned dependencies; empty when they could not be checked). Notes: use an Ubuntu runner; pull requests from forks get a read-only token, so the comment is skipped with a warning and the rest still works; the score describes the repository's metadata, not the pull request's diff. This repository runs the action on itself weekly and on demand (`.github/workflows/archlens-health.yml`). Details in [docs/walkthroughs/02-github-action.md](docs/walkthroughs/02-github-action.md).
+Outputs: `score`, `grade`, and `vulnerabilities` (known vulnerabilities in pinned dependencies; empty when they could not be checked). Notes: use an Ubuntu runner; pull requests from forks get a read-only token, so the comment is skipped with a warning and the rest still works; the score describes the repository's metadata, not the pull request's diff. This repository runs the action on itself weekly and on demand (`.github/workflows/archlens-health.yml`). Details in [docs/walkthroughs/02-github-action.md](https://github.com/vishnuatgit/ArchLens/blob/main/docs/walkthroughs/02-github-action.md).
 
 ## Tests
 
@@ -302,7 +302,7 @@ locust -f tests/load/locustfile.py --headless -u 50 -r 10 -t 60s --host http://1
 
 Machine: AMD Ryzen 5 7530U (6 cores, 12 threads), 14.8 GB RAM, Windows 11, Python 3.11, Locust running on the same machine (so the server and the load generator shared the CPU). The "All requests" row also includes one start-up request per simulated visitor (the first, cold, call that reads the list of reports), which is where most of the largest values come from. Single run per setting, no warm-up pass; repeat it on your own machine before comparing.
 
-What it found: the first attempt at 50 users stalled requests for 30 seconds and raised `QueuePool limit of size 5 overflow 10 reached`. Handlers declared `async def` made blocking database calls on the event loop, so a request waiting for a pooled connection blocked the very loop that had to finish earlier requests to give connections back. The fix: SQLite uses one connection per session instead of a small pool, PostgreSQL gets a larger pool, and the read-only pages and API endpoints are plain `def` functions that run in the thread pool. The numbers above are from after that change. Details in [docs/walkthroughs/03-performance-and-postgres.md](docs/walkthroughs/03-performance-and-postgres.md).
+What it found: the first attempt at 50 users stalled requests for 30 seconds and raised `QueuePool limit of size 5 overflow 10 reached`. Handlers declared `async def` made blocking database calls on the event loop, so a request waiting for a pooled connection blocked the very loop that had to finish earlier requests to give connections back. The fix: SQLite uses one connection per session instead of a small pool, PostgreSQL gets a larger pool, and the read-only pages and API endpoints are plain `def` functions that run in the thread pool. The numbers above are from after that change. Details in [docs/walkthroughs/03-performance-and-postgres.md](https://github.com/vishnuatgit/ArchLens/blob/main/docs/walkthroughs/03-performance-and-postgres.md).
 
 ## Deploy on Render
 
@@ -428,7 +428,7 @@ ArchLens/
 
 ## Security
 
-Releases are built from SHA-pinned GitHub Actions with provenance attestations, and CodeQL, dependency review and OpenSSF Scorecard run on the repository. Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
+Releases are built from SHA-pinned GitHub Actions with provenance attestations, and CodeQL, dependency review and OpenSSF Scorecard run on the repository. Report vulnerabilities privately; see [SECURITY.md](https://github.com/vishnuatgit/ArchLens/blob/main/SECURITY.md).
 
 ## Author
 
@@ -436,4 +436,4 @@ Built by Chandana Vishnu Jayanth · [Portfolio](https://vishnuatgit.github.io) �
 
 ## License
 
-[MIT](LICENSE) © 2026 Chandana Vishnu Jayanth
+[MIT](https://github.com/vishnuatgit/ArchLens/blob/main/LICENSE) © 2026 Chandana Vishnu Jayanth
