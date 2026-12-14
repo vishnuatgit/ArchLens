@@ -16,6 +16,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 
+from app import __version__
 from app.dependencies import get_analysis_service
 from app.exceptions import (
     EmptyRepositoryError,
@@ -203,6 +204,7 @@ class TestApiHealth:
         data = response.json()
         assert data["status"] == "healthy"
         assert data["service"] == "ArchLens REST API"
+        assert data["version"] == __version__
 
 
 class TestApiErrors:

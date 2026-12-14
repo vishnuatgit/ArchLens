@@ -6,7 +6,9 @@ so tests run without making real GitHub API calls.
 """
 
 import json
+import tomllib
 from datetime import datetime, timedelta
+from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -34,6 +36,7 @@ from tests.integration.conftest import override_get_db, test_engine
 
 app.dependency_overrides[get_db] = override_get_db
 TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+ROOT = Path(__file__).resolve().parents[2]
 
 
 # ---------------------------------------------------------------------------
@@ -254,6 +257,10 @@ class TestHealthEndpoint:
         data = client.get("/health").json()
         assert data["status"] == "healthy"
         assert data["app"] == "ArchLens"
+        released = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+            "version"
+        ]
+        assert data["version"] == client.app.version == released
 
 
 # ---------------------------------------------------------------------------
