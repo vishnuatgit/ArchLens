@@ -257,7 +257,9 @@ class TestHealthEndpoint:
         data = client.get("/health").json()
         assert data["status"] == "healthy"
         assert data["app"] == "ArchLens"
-        released = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+        released = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+            "version"
+        ]
         assert data["version"] == client.app.version == released
 
 
