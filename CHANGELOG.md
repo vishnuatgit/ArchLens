@@ -4,6 +4,9 @@ All notable changes to the ArchLens project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- The API docs and both health checks report the released version; they still said 1.1.1 after 1.1.2. The number now lives in `app/__init__.py`, and a test keeps it equal to `pyproject.toml`.
+
 ## [1.1.2] - 2026-12-12
 
 ### Docs

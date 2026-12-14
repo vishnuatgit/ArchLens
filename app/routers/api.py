@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from sqlalchemy.orm import Session
 
+from app import __version__
 from app.dependencies import get_analysis_service, get_client_ip, get_repository_service
 from app.exceptions import AnalysisNotFoundError, ArchLensError, InvalidRepositoryURLError
 from app.log_safety import clean
@@ -365,4 +366,4 @@ def list_analyses(
 )
 async def api_health_check():
     """Health check endpoint for API consumers."""
-    return {"status": "healthy", "service": "ArchLens REST API", "version": "1.1.1"}
+    return {"status": "healthy", "service": "ArchLens REST API", "version": __version__}
